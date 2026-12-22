@@ -1,0 +1,136 @@
+ℹ [8935/8949] Built BSDLeanCM.Axioms (56s)
+info: BSDLeanCM/Axioms.lean:6:0: 'BSDLeanCM.CM01A.cubeInvExp_spec' depends on axioms: [propext, Quot.sound]
+info: BSDLeanCM/Axioms.lean:7:0: 'BSDLeanCM.CM01A.cubeInv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:8:0: 'BSDLeanCM.CM01A.cubeInv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:9:0: 'BSDLeanCM.CM01A.cube_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:10:0: 'BSDLeanCM.CM01A.affineEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:11:0: 'BSDLeanCM.CM01A.affine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:12:0: 'BSDLeanCM.CM01A.countModel_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:13:0: 'BSDLeanCM.CM01A.localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:14:0: 'BSDLeanCM.CM01A.curve_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:15:0: 'BSDLeanCM.CM01A.curve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:16:0: 'BSDLeanCM.CM01A.officialEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:17:0: 'BSDLeanCM.CM01A.official_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:18:0: 'BSDLeanCM.CM01A.official_localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:19:0: 'BSDLeanCM.EulerBridge.card_point_variableChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:20:0: 'BSDLeanCM.EulerBridge.minimal_good_and_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:21:0: 'BSDLeanCM.EulerBridge.curveQ_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/Axioms.lean:22:0: 'BSDLeanCM.EulerBridge.localPolynomial_curveQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8936/8949] Built BSDLeanCM.AxiomsCM01B (56s)
+info: BSDLeanCM/AxiomsCM01B.lean:5:0: 'BSDLeanCM.CM01B.exists_cubicChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01B.lean:6:0: 'BSDLeanCM.CM01B.card_cubeRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01B.lean:7:0: 'BSDLeanCM.CM01B.card_sqrts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01B.lean:8:0: 'BSDLeanCM.CM01B.card_wSolutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01B.lean:9:0: 'BSDLeanCM.CM01B.jacobiSum_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01B.lean:10:0: 'BSDLeanCM.CM01B.lam_negcN' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01B.lean:11:0: 'BSDLeanCM.CM01B.chi_cN' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01B.lean:12:0: 'BSDLeanCM.CM01B.apE_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01B.lean:13:0: 'BSDLeanCM.CM01B.ap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01B.lean:14:0: 'BSDLeanCM.CM01B.ap_formula_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01B.lean:15:0: 'BSDLeanCM.CM01BGlobal.localPolynomial_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01B.lean:16:0: 'BSDLeanCM.CM01BGlobal.localPolynomial_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8937/8949] Built BSDLeanCM.AxiomsCM01C (56s)
+info: BSDLeanCM/AxiomsCM01C.lean:7:0: 'BSDLeanCM.CM01B.card_cubeRoots_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:8:0: 'BSDLeanCM.CM01B.card_cubeRoots_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:9:0: 'BSDLeanCM.CM01B.chi_eq_one_iff_isCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:10:0: 'BSDLeanCM.CM01B.card_cubeRoots_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:11:0: 'BSDLeanCM.CM01B.Examples.examples_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:12:0: 'BSDLeanCM.CM01B.Examples.examples_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:13:0: 'BSDLeanCM.CM01B.Examples.examples_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:16:0: 'BSDLeanCM.CM01C.ω_sq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:17:0: 'BSDLeanCM.CM01C.conj_ω' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:18:0: 'BSDLeanCM.CM01C.exists_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:19:0: 'BSDLeanCM.CM01C.norm_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:20:0: 'BSDLeanCM.CM01C.jacobiSum_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:21:0: 'BSDLeanCM.CM01C.jacobiSum_mul_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:22:0: 'BSDLeanCM.CM01C.jacobiSum_eisenstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01C.lean:23:0: 'BSDLeanCM.CM01C.ap_eisenstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8938/8949] Built BSDLeanCM.AxiomsCM01D (56s)
+info: BSDLeanCM/AxiomsCM01D.lean:5:0: 'BSDLeanCM.CM01D.ap_sq_add_three_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:6:0: 'BSDLeanCM.CM01D.apE_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:7:0: 'BSDLeanCM.CM01D.ap_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:8:0: 'BSDLeanCM.CM01D.abs_ap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:9:0: 'BSDLeanCM.CM01D.exists_of_pow_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:10:0: 'BSDLeanCM.CM01D.localPolynomial_eq_one_of_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:11:0: 'BSDLeanCM.CM01D.twelve_dvd_padicValInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:12:0: 'BSDLeanCM.CM01D.curveRv_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:13:0: 'BSDLeanCM.CM01D.curveKv_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:14:0: 'BSDLeanCM.CM01D.padicValInt_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:15:0: 'BSDLeanCM.CM01D.not_twelve_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:16:0: 'BSDLeanCM.CM01D.localPolynomial_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01D.lean:17:0: 'BSDLeanCM.CM01D.localEulerFactor_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8939/8949] Built BSDLeanCM.AxiomsGlobal (56s)
+info: BSDLeanCM/AxiomsGlobal.lean:5:0: 'BSDLeanCM.GlobalEulerBridge.curveKv_eq_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsGlobal.lean:6:0: 'BSDLeanCM.GlobalEulerBridge.integralModel_curveKv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsGlobal.lean:7:0: 'BSDLeanCM.GlobalEulerBridge.curveRv_Δ_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsGlobal.lean:8:0: 'BSDLeanCM.GlobalEulerBridge.curveKv_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsGlobal.lean:9:0: 'BSDLeanCM.GlobalEulerBridge.card_residueField_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsGlobal.lean:10:0: 'BSDLeanCM.GlobalEulerBridge.card_reduction_curveKv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsGlobal.lean:11:0: 'BSDLeanCM.GlobalEulerBridge.localPolynomial_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsGlobal.lean:12:0: 'BSDLeanCM.GlobalEulerBridge.localEulerFactor_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsGlobal.lean:13:0: 'BSDLeanCM.GlobalEulerBridge.localPolynomial_global_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8940/8949] Built BSDLeanCM.SanityGlobal (58s)
+✔ [8941/8949] Built BSDLeanCM.SanityCM01B (58s)
+✔ [8942/8949] Built BSDLeanCM.SanityCM01C (58s)
+✔ [8943/8949] Built BSDLeanCM.SanityCM01D (58s)
+✔ [8944/8949] Built BSDLeanCM.Sanity (58s)
+ℹ [8945/8949] Built BSDLeanCM.AxiomsCM01E (14s)
+info: BSDLeanCM/AxiomsCM01E.lean:5:0: 'BSDLeanCM.CM01E.good_and_card_of_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01E.lean:6:0: 'BSDLeanCM.CM01E.oddW_Δ' depends on axioms: [propext, Quot.sound]
+info: BSDLeanCM/AxiomsCM01E.lean:7:0: 'BSDLeanCM.CM01E.card_oddW_two_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01E.lean:8:0: 'BSDLeanCM.CM01E.eOdd_spec' depends on axioms: [propext]
+info: BSDLeanCM/AxiomsCM01E.lean:9:0: 'BSDLeanCM.CM01E.four_mul_eOdd' depends on axioms: [propext]
+info: BSDLeanCM/AxiomsCM01E.lean:10:0: 'BSDLeanCM.CM01E.neg_eOdd_zmod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01E.lean:11:0: 'BSDLeanCM.CM01E.C2_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01E.lean:12:0: 'BSDLeanCM.CM01E.oddR_Δ_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01E.lean:13:0: 'BSDLeanCM.CM01E.oddK_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01E.lean:14:0: 'BSDLeanCM.CM01E.card_reduction_oddK' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01E.lean:15:0: 'BSDLeanCM.CM01E.localPolynomial_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01E.lean:16:0: 'BSDLeanCM.CM01E.localEulerFactor_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01E.lean:17:0: 'BSDLeanCM.CM01E.localPolynomial_cubeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8946/8949] Built BSDLeanCM.AxiomsCM01F (14s)
+info: BSDLeanCM/AxiomsCM01F.lean:5:0: 'BSDLeanCM.CM01F.not_mult_of_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01F.lean:6:0: 'BSDLeanCM.CM01F.localPolynomial_smul_of_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01F.lean:7:0: 'BSDLeanCM.CM01F.Cm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01F.lean:8:0: 'BSDLeanCM.CM01F.localPolynomial_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01F.lean:9:0: 'BSDLeanCM.CM01F.localEulerFactor_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01F.lean:10:0: 'BSDLeanCM.CM01F.LFunction_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01F.lean:11:0: 'BSDLeanCM.CM01F.localPolynomial_of_val_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01F.lean:12:0: 'BSDLeanCM.CM01F.cubeReduce_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsCM01F.lean:13:0: 'BSDLeanCM.CM01F.localPolynomial_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8947/8949] Built BSDLeanCM.SanityCM01E (14s)
+✔ [8948/8949] Built BSDLeanCM.SanityCM01F (14s)
+ℹ [8949/8949] Built BSDLeanCM.AxiomsPlace (12s)
+info: BSDLeanCM/AxiomsPlace.lean:6:0: 'BSDLeanCM.GlobalEulerBridge.pv_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsPlace.lean:7:0: 'BSDLeanCM.GlobalEulerBridge.pv_eq_iff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsPlace.lean:8:0: 'BSDLeanCM.GlobalEulerBridge.localPolynomial_global_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsPlace.lean:9:0: 'BSDLeanCM.GlobalEulerBridge.localEulerFactor_global_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BSDLeanCM/AxiomsPlace.lean:19:0: 'five_mem_v5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8949 jobs).
+leanchecker BSDLeanCM.Axioms
+leanchecker BSDLeanCM.AxiomsCM01B
+leanchecker BSDLeanCM.AxiomsCM01C
+leanchecker BSDLeanCM.AxiomsCM01D
+leanchecker BSDLeanCM.AxiomsCM01E
+leanchecker BSDLeanCM.AxiomsCM01F
+leanchecker BSDLeanCM.AxiomsGlobal
+leanchecker BSDLeanCM.AxiomsPlace
+leanchecker BSDLeanCM.CM01A
+leanchecker BSDLeanCM.CM01B
+leanchecker BSDLeanCM.CM01B01
+leanchecker BSDLeanCM.CM01BGlobal
+leanchecker BSDLeanCM.CM01C
+leanchecker BSDLeanCM.CM01D
+leanchecker BSDLeanCM.CM01E
+leanchecker BSDLeanCM.CM01F
+leanchecker BSDLeanCM.EulerBridge
+leanchecker BSDLeanCM.GlobalEulerBridge
+leanchecker BSDLeanCM.GlobalPlace
+leanchecker BSDLeanCM.Sanity
+leanchecker BSDLeanCM.SanityCM01B
+leanchecker BSDLeanCM.SanityCM01C
+leanchecker BSDLeanCM.SanityCM01D
+leanchecker BSDLeanCM.SanityCM01E
+leanchecker BSDLeanCM.SanityCM01F
+leanchecker BSDLeanCM.SanityGlobal
+leanchecker passed on       26 modules.

@@ -1,0 +1,655 @@
+build	Set up job	﻿2026-12-22T19:43:52.0728431Z Current runner version: '2.338.2'
+build	Set up job	2026-12-22T19:43:52.0747468Z ##[group]Runner Image Provisioner
+build	Set up job	2026-12-22T19:43:52.0748203Z Hosted Compute Agent
+build	Set up job	2026-12-22T19:43:52.0748642Z Version: 20261207.648
+build	Set up job	2026-12-22T19:43:52.0749140Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+build	Set up job	2026-12-22T19:43:52.0749661Z Build Date: 2026-12-07T12:11:09Z
+build	Set up job	2026-12-22T19:43:52.0750160Z Worker ID: {dd420554-3eab-421b-926f-60ae5d245949}
+build	Set up job	2026-12-22T19:43:52.0750684Z Region: us-west-2
+build	Set up job	2026-12-22T19:43:52.0751084Z Cloud: AWS
+build	Set up job	2026-12-22T19:43:52.0751485Z ##[endgroup]
+build	Set up job	2026-12-22T19:43:52.0752426Z ##[group]Operating System
+build	Set up job	2026-12-22T19:43:52.0752848Z Ubuntu
+build	Set up job	2026-12-22T19:43:52.0753246Z 26.04.1
+build	Set up job	2026-12-22T19:43:52.0753654Z LTS
+build	Set up job	2026-12-22T19:43:52.0754027Z ##[endgroup]
+build	Set up job	2026-12-22T19:43:52.0754410Z ##[group]Runner Image
+build	Set up job	2026-12-22T19:43:52.0754818Z Image: ubuntu-26.04
+build	Set up job	2026-12-22T19:43:52.0755247Z Version: 20261214.36.1
+build	Set up job	2026-12-22T19:43:52.0755992Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+build	Set up job	2026-12-22T19:43:52.0757624Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+build	Set up job	2026-12-22T19:43:52.0758329Z ##[endgroup]
+build	Set up job	2026-12-22T19:43:52.0759241Z ##[group]GITHUB_TOKEN Permissions
+build	Set up job	2026-12-22T19:43:52.0761054Z Contents: read
+build	Set up job	2026-12-22T19:43:52.0761503Z Metadata: read
+build	Set up job	2026-12-22T19:43:52.0761907Z Packages: read
+build	Set up job	2026-12-22T19:43:52.0762308Z ##[endgroup]
+build	Set up job	2026-12-22T19:43:52.0763886Z Secret source: Actions
+build	Set up job	2026-12-22T19:43:52.0764946Z Cache mode: write
+build	Set up job	2026-12-22T19:43:52.0765472Z Prepare workflow directory
+build	Set up job	2026-12-22T19:43:52.0998367Z Prepare all required actions
+build	Set up job	2026-12-22T19:43:52.1035597Z Getting action download info
+build	Set up job	2026-12-22T19:43:52.5632366Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+build	Set up job	2026-12-22T19:43:53.1353860Z Download action repository 'leanprover/lean-action@v1' (SHA:841eaf6e2f0625d0822542fb7d8c2ebde453927c)
+build	Set up job	2026-12-22T19:43:53.4823941Z Getting action download info
+build	Set up job	2026-12-22T19:43:53.7042085Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+build	Set up job	2026-12-22T19:43:53.9293570Z Complete job name: build
+build	Run actions/checkout@v4	﻿2026-12-22T19:43:53.9985736Z ##[group]Run actions/checkout@v4
+build	Run actions/checkout@v4	2026-12-22T19:43:53.9987029Z with:
+build	Run actions/checkout@v4	2026-12-22T19:43:53.9987861Z   repository: JoseClaudioSJr/cubic-twist-euler-factors-lean
+build	Run actions/checkout@v4	2026-12-22T19:43:53.9993722Z   token: ***
+build	Run actions/checkout@v4	2026-12-22T19:43:53.9994426Z   ssh-strict: true
+build	Run actions/checkout@v4	2026-12-22T19:43:53.9995071Z   ssh-user: git
+build	Run actions/checkout@v4	2026-12-22T19:43:53.9995747Z   persist-credentials: true
+build	Run actions/checkout@v4	2026-12-22T19:43:53.9996464Z   clean: true
+build	Run actions/checkout@v4	2026-12-22T19:43:53.9997288Z   sparse-checkout-cone-mode: true
+build	Run actions/checkout@v4	2026-12-22T19:43:53.9998080Z   fetch-depth: 1
+build	Run actions/checkout@v4	2026-12-22T19:43:53.9998725Z   fetch-tags: false
+build	Run actions/checkout@v4	2026-12-22T19:43:53.9999393Z   show-progress: true
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0000073Z   lfs: false
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0000731Z   submodules: false
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0001427Z   set-safe-directory: true
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0002181Z   allow-unsafe-pr-checkout: false
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0003140Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0825700Z Syncing repository: JoseClaudioSJr/cubic-twist-euler-factors-lean
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0828326Z ##[group]Getting Git version info
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0829878Z Working directory is '/home/runner/work/cubic-twist-euler-factors-lean/cubic-twist-euler-factors-lean'
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0832233Z [command]/usr/bin/git version
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0833204Z git version 2.56.1
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0835641Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0840591Z Temporarily overriding HOME='/home/runner/work/_temp/7fced117-0ad8-45fa-b44c-5805837dd5d0' before making global git config changes
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0842324Z Adding repository directory to the temporary git global config as a safe directory
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0844145Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cubic-twist-euler-factors-lean/cubic-twist-euler-factors-lean
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0880815Z Deleting the contents of '/home/runner/work/cubic-twist-euler-factors-lean/cubic-twist-euler-factors-lean'
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0883874Z ##[group]Initializing the repository
+build	Run actions/checkout@v4	2026-12-22T19:43:54.0887895Z [command]/usr/bin/git init /home/runner/work/cubic-twist-euler-factors-lean/cubic-twist-euler-factors-lean
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1903426Z hint: Using 'master' as the name for the initial branch. This default branch name
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1904934Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1906197Z hint: to use in all of your new repositories, which will suppress this warning,
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1907525Z hint: call:
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1908158Z hint:
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1908944Z hint: 	git config --global init.defaultBranch <name>
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1909891Z hint:
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1910704Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1911988Z hint: 'development'. The just-created branch can be renamed via this command:
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1913225Z hint:
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1914013Z hint: 	git branch -m <name>
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1914888Z hint:
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1915761Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1918260Z Initialized empty Git repository in /home/runner/work/cubic-twist-euler-factors-lean/cubic-twist-euler-factors-lean/.git/
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1930232Z [command]/usr/bin/git remote add origin https://github.com/JoseClaudioSJr/cubic-twist-euler-factors-lean
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1979372Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1980798Z ##[group]Disabling automatic garbage collection
+build	Run actions/checkout@v4	2026-12-22T19:43:54.1981992Z [command]/usr/bin/git config --local gc.auto 0
+build	Run actions/checkout@v4	2026-12-22T19:43:54.2003998Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-22T19:43:54.2005364Z ##[group]Setting up auth
+build	Run actions/checkout@v4	2026-12-22T19:43:54.2008246Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Run actions/checkout@v4	2026-12-22T19:43:54.2032266Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Run actions/checkout@v4	2026-12-22T19:43:54.3581668Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Run actions/checkout@v4	2026-12-22T19:43:54.3605135Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Run actions/checkout@v4	2026-12-22T19:43:54.3787912Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Run actions/checkout@v4	2026-12-22T19:43:54.3812035Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Run actions/checkout@v4	2026-12-22T19:43:54.3989607Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build	Run actions/checkout@v4	2026-12-22T19:43:54.4014376Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-22T19:43:54.4015925Z ##[group]Fetching the repository
+build	Run actions/checkout@v4	2026-12-22T19:43:54.4022167Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +068912feb246d7a9712ab11907e54424d8c4acf9:refs/remotes/origin/main
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8638625Z From https://github.com/JoseClaudioSJr/cubic-twist-euler-factors-lean
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8640424Z  * [new ref]         068912feb246d7a9712ab11907e54424d8c4acf9 -> origin/main
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8643315Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8644511Z ##[group]Determining the checkout info
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8645862Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8649368Z [command]/usr/bin/git sparse-checkout disable
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8693625Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8716129Z ##[group]Checking out the ref
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8718527Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8797181Z Switched to a new branch 'main'
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8802217Z branch 'main' set up to track 'origin/main'.
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8806294Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8839869Z [command]/usr/bin/git log -1 --format=%H
+build	Run actions/checkout@v4	2026-12-22T19:43:54.8856033Z 068912feb246d7a9712ab11907e54424d8c4acf9
+build	Build (fetches the Mathlib cache, then compiles this project)	﻿2026-12-22T19:43:54.9471109Z ##[group]Run leanprover/lean-action@v1
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9471957Z with:
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9472566Z   auto-config: true
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9473210Z   build: default
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9473818Z   test: default
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9474422Z   lint: default
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9475103Z   mk_all-check: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9475791Z   use-mathlib-cache: auto
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9476525Z   check-reservoir-eligibility: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9477496Z   leanchecker: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9478178Z   lean4checker: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9478866Z   lake-check: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9479506Z   nanoda: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9480144Z   nanoda-allow-sorry: true
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9480844Z   axiom-audit: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9481645Z   axiom-audit-allow: propext,Classical.choice,Quot.sound
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9482558Z   use-github-cache: true
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9483318Z   lake-package-directory: .
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9484060Z   reinstall-transient-toolchain: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9485061Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9559649Z ##[start-action display=install elan;id=__leanprover_lean-action.__run]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9616911Z ##[group]Run : Install Elan
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9617845Z ^[[36;1m: Install Elan^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:54.9618697Z ^[[36;1m${GITHUB_ACTION_PATH}/scripts/install_elan.sh^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:55.2208127Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:55.2209341Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:55.2325841Z ##[group]Elan Installation Output
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:55.2887610Z info: downloading installer
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:43:55.8102976Z info: downloading https://releases.lean-lang.org/lean4/v4.34.1/lean-4.34.1-linux.tar.zst
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:00.4222258Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.0301106Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.0638809Z Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.0657840Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.0658123Z 
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.0678210Z ##[end-action id=__leanprover_lean-action.__run;outcome=success;conclusion=success;duration_ms=11111]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.0682796Z ##[start-action display=Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.cache-restore]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.2508048Z ##[group]Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.2508522Z with:
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.2508789Z   path: ./.lake
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.2509542Z   key: lake-Linux-X64-d791b020c21edcc7e9e22797f1d59fde59e8af8f675af62dc2f1fd7521bfef93-6769c0ead732e21d736786c22dd9230f726464d38555428d8b41921015ab2280-068912feb246d7a9712ab11907e54424d8c4acf9
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.2510667Z   restore-keys: lake-Linux-X64-d791b020c21edcc7e9e22797f1d59fde59e8af8f675af62dc2f1fd7521bfef93-6769c0ead732e21d736786c22dd9230f726464d38555428d8b41921015ab2280
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.2511333Z   enableCrossOsArchive: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.2511648Z   fail-on-cache-miss: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.2511941Z   lookup-only: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.2512258Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5777849Z Cache not found for input keys: lake-Linux-X64-d791b020c21edcc7e9e22797f1d59fde59e8af8f675af62dc2f1fd7521bfef93-6769c0ead732e21d736786c22dd9230f726464d38555428d8b41921015ab2280-068912feb246d7a9712ab11907e54424d8c4acf9, lake-Linux-X64-d791b020c21edcc7e9e22797f1d59fde59e8af8f675af62dc2f1fd7521bfef93-6769c0ead732e21d736786c22dd9230f726464d38555428d8b41921015ab2280
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5838345Z ##[end-action id=__leanprover_lean-action.cache-restore;outcome=success;conclusion=success;duration_ms=515]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5848915Z ##[start-action display=configure `lean-action`;id=__leanprover_lean-action.config]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5891868Z ##[group]Run : Configure Lean Action
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5892335Z ^[[36;1m: Configure Lean Action^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5892629Z ^[[36;1m${GITHUB_ACTION_PATH}/scripts/config.sh^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5919142Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5919697Z env:
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5919927Z   AUTO_CONFIG: true
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5920178Z   BUILD: default
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5920422Z   TEST: default
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5920644Z   LINT: default
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.5920900Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6033998Z ##[group]Configure lean-action
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6079287Z auto-config: true
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6079808Z     -> will run lake build
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6423635Z lake check-test failed -> will not run lake test
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6778378Z lake check-lint failed -> will not run lake lint
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6790556Z ##[end-action id=__leanprover_lean-action.config;outcome=success;conclusion=success;duration_ms=94]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6792998Z ##[start-action display=reinstall transient toolchain;id=__leanprover_lean-action.__run_2]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6800495Z ##[end-action id=__leanprover_lean-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6803590Z ##[start-action display=ensure all files are imported;id=__leanprover_lean-action.mk_all]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6808238Z ##[end-action id=__leanprover_lean-action.mk_all;outcome=skipped;conclusion=skipped;duration_ms=0]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6810217Z ##[start-action display=detect mathlib;id=__leanprover_lean-action.detect-mathlib]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6832633Z ##[group]Run : Detect Mathlib
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6832963Z ^[[36;1m: Detect Mathlib^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6833280Z ^[[36;1m${GITHUB_ACTION_PATH}/scripts/detect_mathlib.sh^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6862224Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6862564Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6977044Z ##[group]Detect Mathlib Output
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6977467Z Trying to detect if project is downstream of Mathlib.
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6987577Z Detected Mathlib dependency in lake-manifest.json. Using Mathlib cache.
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6988207Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6988326Z 
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6995048Z ##[end-action id=__leanprover_lean-action.detect-mathlib;outcome=success;conclusion=success;duration_ms=18]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.6997475Z ##[start-action display=get mathlib cache;id=__leanprover_lean-action.__run_3]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7073494Z ##[group]Run : Get Mathlib Cache
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7073809Z ^[[36;1m: Get Mathlib Cache^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7074069Z ^[[36;1mecho "::group::Mathlib Cache"^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7074473Z ^[[36;1m# Use cache.mathlib.org unless the workflow sets `MATHLIB_CACHE_GET_URL`.^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7074966Z ^[[36;1m# The cache client reads an empty value as a URL, so unset it to get the client's default.^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7075423Z ^[[36;1mif [ -z "${MATHLIB_CACHE_GET_URL+x}" ]; then^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7075828Z ^[[36;1m  export MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4"^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7076225Z ^[[36;1melif [ -z "$MATHLIB_CACHE_GET_URL" ]; then^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7076527Z ^[[36;1m  unset MATHLIB_CACHE_GET_URL^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7076971Z ^[[36;1mfi^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7077224Z ^[[36;1mlake exe cache get^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7077473Z ^[[36;1mecho "::endgroup::"^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7077706Z ^[[36;1mecho^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7102744Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7103202Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7185361Z ##[group]Mathlib Cache
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:06.7518194Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:35.5605777Z info: mathlib: checking out revision 'd13f23b723b8a846827a245b89c10fc7d3f11612'
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:37.2051823Z info: plausible: cloning https://github.com/leanprover-community/plausible
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:37.5953092Z info: plausible: checking out revision '118aa17ee84656b8bd727fef7c458ee8c833385c'
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:37.6050010Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:37.9447723Z info: LeanSearchClient: checking out revision 'ddf04cf3949fa556442341e87d47f9f6e6074707'
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:37.9550513Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:38.3864279Z info: importGraph: checking out revision 'e928b72544873815af278d38681b31c0293588e3'
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:38.4009210Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:38.9564115Z info: proofwidgets: checking out revision '106ff4fafc74ef4ac99d81dbf3ab399118f497a5'
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:39.4259916Z info: aesop: cloning https://github.com/leanprover-community/aesop
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:39.9827757Z info: aesop: checking out revision '355695d523e41d0554926416cba2a2b3544fbbc9'
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:39.9971282Z info: Qq: cloning https://github.com/leanprover-community/quote4
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:40.4314846Z info: Qq: checking out revision '6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259'
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:40.4426142Z info: batteries: cloning https://github.com/leanprover-community/batteries
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:44.1202151Z info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:44.1452215Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:44.7162591Z info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:45.0283810Z ✔ [1/5] Built Cache.Cli (212ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:45.0284414Z ✔ [2/5] Built Cache.Lean (232ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:45.3286989Z ✔ [6/42] Built Cache.Cli:c.o (117ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:45.3287679Z ✔ [7/42] Built Cache.Lean:c.o (131ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:45.4308425Z ✔ [8/42] Built Cache.Env (250ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:45.6294617Z ✔ [9/42] Built Cache.Env:c.o (144ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:45.7298253Z ✔ [10/42] Built Cache.Infra (315ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:45.8289980Z ✔ [11/42] Built Batteries.Tactic.OpenPrivate (636ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:45.9295829Z ✔ [12/42] Built Cache.Infra:c.o (152ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:46.7295632Z ✔ [13/42] Built Batteries.Tactic.OpenPrivate:c.o (933ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:46.8296767Z ✔ [14/42] Built Cache.IO (1.0s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:47.4308335Z ✔ [15/42] Built Cache.Hashing (538ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:47.7307827Z ✔ [16/42] Built Cache.Hashing:c.o (393ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:48.0315182Z ✔ [17/42] Built Cache.IO:c.o (1.1s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:48.8314181Z ✔ [18/42] Built Cache.Requests (1.4s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:49.1358026Z ✔ [19/42] Built Cache.Marker (367ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:49.2320118Z ✔ [20/42] Built Cache.Marker:c.o (103ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:49.6348450Z ✔ [21/42] Built Cache.Query (511ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:49.7337918Z ✔ [22/42] Built Cache.Upload.Dest (553ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:49.8332568Z ✔ [23/42] Built Cache.Upload.Dest:c.o (117ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:49.9338641Z ✔ [24/42] Built Cache.Query:c.o (320ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:50.3358954Z ✔ [25/42] Built Cache.Warning (653ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:50.4342934Z ✔ [26/42] Built Cache.Upload.Rclone (608ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:50.5390037Z ✔ [27/42] Built Cache.Upload.Curl (608ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:50.5390815Z ✔ [28/42] Built Cache.Warning:c.o (261ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:50.6398555Z ✔ [29/42] Built Cache.Upload.Rclone:c.o (189ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:50.7392876Z ✔ [30/42] Built Cache.Upload.Curl:c.o (185ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:51.1398603Z ✔ [31/42] Built Cache.Upload.Azure (537ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:51.1399409Z ✔ [32/42] Built Cache.Requests:c.o (2.3s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:51.2395407Z ✔ [33/42] Built Cache.Upload.S3 (621ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:51.2396015Z ✔ [34/42] Built Cache.Upload.Azure:c.o (113ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:51.4397980Z ✔ [35/42] Built Cache.Upload.S3:c.o (215ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:51.6399807Z ✔ [36/42] Built Cache.Upload.Defs (393ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:51.7402742Z ✔ [37/42] Built Cache.Upload.Defs:c.o (98ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:51.9402781Z ✔ [38/42] Built Cache.Upload (359ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:52.0404216Z ✔ [39/42] Built Cache.Upload:c.o (74ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:52.7411571Z ✔ [40/42] Built Cache.Main (778ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:53.4411646Z ✔ [41/42] Built Cache.Main:c.o (662ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:54.0427612Z ✔ [42/42] Built cache:exe (612ms)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:55.3959659Z Current branch: HEAD
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:55.3960178Z Using cache from origin: (some leanprover-community/mathlib4)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:55.3961045Z Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:55.4965853Z 
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:55.6038797Z Downloaded: 7 file(s) [attempted 7/8908 = 0%, 251 KB/s], Decompressed: 1
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:55.7222711Z Downloaded: 205 file(s) [attempted 205/8908 = 2%, 891 KB/s], Decompressed: 49
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:55.8238043Z Downloaded: 376 file(s) [attempted 376/8908 = 4%, 3179 KB/s], Decompressed: 49
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:55.9247648Z Downloaded: 548 file(s) [attempted 548/8908 = 6%, 333 KB/s], Decompressed: 49
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:56.0326397Z Downloaded: 653 file(s) [attempted 653/8908 = 7%, 2114 KB/s], Decompressed: 49
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:56.1321944Z Downloaded: 778 file(s) [attempted 778/8908 = 8%, 1293 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:56.2319003Z Downloaded: 976 file(s) [attempted 976/8908 = 10%, 6352 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:56.3368082Z Downloaded: 1181 file(s) [attempted 1181/8908 = 13%, 2477 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:56.4388171Z Downloaded: 1287 file(s) [attempted 1287/8908 = 14%, 2235 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:56.5397337Z Downloaded: 1447 file(s) [attempted 1447/8908 = 16%, 700 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:56.6395071Z Downloaded: 1625 file(s) [attempted 1625/8908 = 18%, 2106 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:56.7430345Z Downloaded: 1806 file(s) [attempted 1806/8908 = 20%, 792 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:56.8488325Z Downloaded: 1922 file(s) [attempted 1922/8908 = 21%, 4966 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:56.9478117Z Downloaded: 2061 file(s) [attempted 2061/8908 = 23%, 856 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:57.0465514Z Downloaded: 2238 file(s) [attempted 2238/8908 = 25%, 6360 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:57.1486925Z Downloaded: 2386 file(s) [attempted 2386/8908 = 26%, 767 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:57.2576243Z Downloaded: 2579 file(s) [attempted 2579/8908 = 28%, 178 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:57.3772649Z Downloaded: 2748 file(s) [attempted 2748/8908 = 30%, 571 KB/s], Decompressed: 202
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:57.4804279Z Downloaded: 2922 file(s) [attempted 2922/8908 = 32%, 1483 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:57.5843023Z Downloaded: 3119 file(s) [attempted 3119/8908 = 35%, 964 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:57.6856977Z Downloaded: 3319 file(s) [attempted 3319/8908 = 37%, 12214 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:57.7960289Z Downloaded: 3460 file(s) [attempted 3460/8908 = 38%, 1269 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:57.8975005Z Downloaded: 3551 file(s) [attempted 3551/8908 = 39%, 1026 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:58.0000094Z Downloaded: 3739 file(s) [attempted 3739/8908 = 41%, 3540 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:58.1327814Z Downloaded: 3931 file(s) [attempted 3931/8908 = 44%, 1247 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:58.2298763Z Downloaded: 4119 file(s) [attempted 4119/8908 = 46%, 718 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:58.3586440Z Downloaded: 4313 file(s) [attempted 4313/8908 = 48%, 7312 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:58.4579601Z Downloaded: 4460 file(s) [attempted 4460/8908 = 50%, 3357 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:58.5618590Z Downloaded: 4659 file(s) [attempted 4659/8908 = 52%, 325 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:58.6624156Z Downloaded: 4848 file(s) [attempted 4848/8908 = 54%, 619 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:58.7662988Z Downloaded: 4957 file(s) [attempted 4957/8908 = 55%, 376 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:58.8761565Z Downloaded: 5105 file(s) [attempted 5105/8908 = 57%, 1262 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:58.9788233Z Downloaded: 5272 file(s) [attempted 5272/8908 = 59%, 3237 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:59.0807920Z Downloaded: 5467 file(s) [attempted 5467/8908 = 61%, 715 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:59.1799395Z Downloaded: 5660 file(s) [attempted 5660/8908 = 63%, 3085 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:59.3073342Z Downloaded: 5843 file(s) [attempted 5843/8908 = 65%, 1616 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:59.4158266Z Downloaded: 6029 file(s) [attempted 6029/8908 = 67%, 8081 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:59.5329238Z Downloaded: 6224 file(s) [attempted 6224/8908 = 69%, 255 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:59.6358552Z Downloaded: 6309 file(s) [attempted 6309/8908 = 70%, 1093 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:59.7374964Z Downloaded: 6407 file(s) [attempted 6407/8908 = 71%, 945 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:59.8394461Z Downloaded: 6588 file(s) [attempted 6588/8908 = 73%, 1517 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:44:59.9360090Z Downloaded: 6762 file(s) [attempted 6762/8908 = 75%, 1096 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:00.0643504Z Downloaded: 6926 file(s) [attempted 6926/8908 = 77%, 1731 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:00.1718223Z Downloaded: 7073 file(s) [attempted 7073/8908 = 79%, 4093 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:00.2702332Z Downloaded: 7263 file(s) [attempted 7263/8908 = 81%, 322 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:00.3715606Z Downloaded: 7430 file(s) [attempted 7430/8908 = 83%, 422 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:00.4720413Z Downloaded: 7527 file(s) [attempted 7527/8908 = 84%, 2626 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:00.5928533Z Downloaded: 7664 file(s) [attempted 7664/8908 = 86%, 2545 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:00.6901437Z Downloaded: 7769 file(s) [attempted 7769/8908 = 87%, 810 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:00.7902036Z Downloaded: 7908 file(s) [attempted 7908/8908 = 88%, 381 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:00.8908141Z Downloaded: 8073 file(s) [attempted 8073/8908 = 90%, 2023 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:01.0268028Z Downloaded: 8221 file(s) [attempted 8221/8908 = 92%, 2404 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:01.1309590Z Downloaded: 8281 file(s) [attempted 8281/8908 = 92%, 7995 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:01.2342172Z Downloaded: 8425 file(s) [attempted 8425/8908 = 94%, 426 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:01.3328962Z Downloaded: 8537 file(s) [attempted 8537/8908 = 95%, 555 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:01.4628309Z Downloaded: 8655 file(s) [attempted 8655/8908 = 97%, 1178 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:01.5521787Z Downloaded: 8780 file(s) [attempted 8780/8908 = 98%, 268 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:01.5522485Z Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 268 KB/s], Decompressed: 730
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8434248Z Decompressed 8908 file(s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8434685Z Already decompressed 8908 file(s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8837887Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8838114Z 
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8843643Z ##[end-action id=__leanprover_lean-action.__run_3;outcome=success;conclusion=success;duration_ms=76184]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8856468Z ##[start-action display=build JoseClaudioSJr/cubic-twist-euler-factors-lean;id=__leanprover_lean-action.build]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8879119Z ##[group]Run : Lake Build
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8879539Z ^[[36;1m: Lake Build^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8880007Z ^[[36;1m${GITHUB_ACTION_PATH}/scripts/lake_build.sh^[[0m
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8913557Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8913893Z env:
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8914102Z   BUILD_ARGS: 
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.8914395Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:22.9331959Z ##[group]Lake Build Output
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:30.2966488Z ✔ [8924/8936] Built BSDLeanCM.CM01A (3.0s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:35.7145735Z ✔ [8925/8936] Built BSDLeanCM.EulerBridge (5.5s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:35.9158178Z ✔ [8926/8936] Built BSDLeanCM.CM01B (5.6s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:39.4229287Z ✔ [8927/8936] Built BSDLeanCM.CM01B01 (3.5s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:40.9270767Z ✔ [8928/8936] Built BSDLeanCM.CM01C (5.0s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:41.0260045Z ✔ [8929/8936] Built BSDLeanCM.GlobalEulerBridge (5.3s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:44.1295699Z ✔ [8930/8936] Built BSDLeanCM.GlobalPlace (3.1s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:47.3325534Z ✔ [8931/8936] Built BSDLeanCM.CM01BGlobal (3.2s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:51.0373265Z ✔ [8932/8936] Built BSDLeanCM.CM01D (3.7s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:55.5435125Z ✔ [8933/8936] Built BSDLeanCM.CM01E (4.5s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:45:59.4479885Z ✔ [8934/8936] Built BSDLeanCM.CM01F (3.0s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.2516526Z ✔ [8935/8936] Built BSDLeanCM (2.6s)
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.2551899Z Build completed successfully (8936 jobs).
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.2785260Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.2785661Z 
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.2795915Z ##[end-action id=__leanprover_lean-action.build;outcome=success;conclusion=success;duration_ms=39393]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.2801106Z ##[start-action display=test JoseClaudioSJr/cubic-twist-euler-factors-lean;id=__leanprover_lean-action.test]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.2805922Z ##[end-action id=__leanprover_lean-action.test;outcome=skipped;conclusion=skipped;duration_ms=0]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.2809286Z ##[start-action display=lint JoseClaudioSJr/cubic-twist-euler-factors-lean;id=__leanprover_lean-action.lint]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.2814673Z ##[end-action id=__leanprover_lean-action.lint;outcome=skipped;conclusion=skipped;duration_ms=0]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.2817330Z ##[start-action display=Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.__actions_cache]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.3714594Z ##[group]Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.3714965Z with:
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.3715183Z   path: ./.lake
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.3715845Z   key: lake-Linux-X64-d791b020c21edcc7e9e22797f1d59fde59e8af8f675af62dc2f1fd7521bfef93-6769c0ead732e21d736786c22dd9230f726464d38555428d8b41921015ab2280-068912feb246d7a9712ab11907e54424d8c4acf9
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.3716556Z   enableCrossOsArchive: false
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.3716973Z ##[endgroup]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:02.4921847Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/cubic-twist-euler-factors-lean/cubic-twist-euler-factors-lean --files-from manifest.txt --use-compress-program zstdmt
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:18.4208271Z Sent 0 of 2620370352 (0.0%), 0.0 MBs/sec
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:19.4208224Z Sent 0 of 2620370352 (0.0%), 0.0 MBs/sec
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:20.4198814Z Sent 536870912 of 2620370352 (20.5%), 170.6 MBs/sec
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:21.4198442Z Sent 939524096 of 2620370352 (35.9%), 223.9 MBs/sec
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:22.4239620Z Sent 1073741824 of 2620370352 (41.0%), 204.7 MBs/sec
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:23.4238407Z Sent 1476395008 of 2620370352 (56.3%), 234.5 MBs/sec
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:24.4248483Z Sent 1879048192 of 2620370352 (71.7%), 255.8 MBs/sec
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:25.4222348Z Sent 2013265920 of 2620370352 (76.8%), 239.9 MBs/sec
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:26.4223615Z Sent 2486152624 of 2620370352 (94.9%), 263.3 MBs/sec
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.1874326Z Sent 2620370352 of 2620370352 (100.0%), 255.8 MBs/sec
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.6997633Z Cache saved with key: lake-Linux-X64-d791b020c21edcc7e9e22797f1d59fde59e8af8f675af62dc2f1fd7521bfef93-6769c0ead732e21d736786c22dd9230f726464d38555428d8b41921015ab2280-068912feb246d7a9712ab11907e54424d8c4acf9
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.7081726Z ##[end-action id=__leanprover_lean-action.__actions_cache;outcome=success;conclusion=success;duration_ms=25426]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.7084427Z ##[start-action display=check reservoir eligibility;id=__leanprover_lean-action.__run_4]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.7089631Z ##[end-action id=__leanprover_lean-action.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.7092089Z ##[start-action display=check environment with leanchecker;id=__leanprover_lean-action.__run_5]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.7096903Z ##[end-action id=__leanprover_lean-action.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.7099776Z ##[start-action display=check the project with lake check;id=__leanprover_lean-action.lake-check]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.7103963Z ##[end-action id=__leanprover_lean-action.lake-check;outcome=skipped;conclusion=skipped;duration_ms=0]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.7107096Z ##[start-action display=check environment with nanoda;id=__leanprover_lean-action.nanoda]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.7112132Z ##[end-action id=__leanprover_lean-action.nanoda;outcome=skipped;conclusion=skipped;duration_ms=0]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.7116253Z ##[start-action display=audit axioms with axiom-audit;id=__leanprover_lean-action.axiom-audit]
+build	Build (fetches the Mathlib cache, then compiles this project)	2026-12-22T19:46:27.7121192Z ##[end-action id=__leanprover_lean-action.axiom-audit;outcome=skipped;conclusion=skipped;duration_ms=0]
+build	No sorry / admit / custom axiom in the sources	﻿2026-12-22T19:46:27.7170710Z ##[group]Run ! grep -nE '^\s*(axiom|sorry|admit)\b|:= by sorry|\bsorry\s*$' BSDLeanCM/*.lean
+build	No sorry / admit / custom axiom in the sources	2026-12-22T19:46:27.7171270Z ^[[36;1m! grep -nE '^\s*(axiom|sorry|admit)\b|:= by sorry|\bsorry\s*$' BSDLeanCM/*.lean^[[0m
+build	No sorry / admit / custom axiom in the sources	2026-12-22T19:46:27.7225746Z shell: /usr/bin/bash -e {0}
+build	No sorry / admit / custom axiom in the sources	2026-12-22T19:46:27.7226089Z ##[endgroup]
+build	Kernel replay of every module (leanchecker)	﻿2026-12-22T19:46:27.7336382Z ##[group]Run bash scripts/leanchecker.sh
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:27.7337264Z ^[[36;1mbash scripts/leanchecker.sh^[[0m
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:27.7359459Z shell: /usr/bin/bash -e {0}
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:27.7359754Z ##[endgroup]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9028259Z ℹ [8931/8949] Built BSDLeanCM.Axioms (4.1s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9058167Z info: BSDLeanCM/Axioms.lean:6:0: 'BSDLeanCM.CM01A.cubeInvExp_spec' depends on axioms: [propext, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9088035Z info: BSDLeanCM/Axioms.lean:7:0: 'BSDLeanCM.CM01A.cubeInv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9089114Z info: BSDLeanCM/Axioms.lean:8:0: 'BSDLeanCM.CM01A.cubeInv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9117635Z info: BSDLeanCM/Axioms.lean:9:0: 'BSDLeanCM.CM01A.cube_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9147641Z info: BSDLeanCM/Axioms.lean:10:0: 'BSDLeanCM.CM01A.affineEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9177576Z info: BSDLeanCM/Axioms.lean:11:0: 'BSDLeanCM.CM01A.affine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9178571Z info: BSDLeanCM/Axioms.lean:12:0: 'BSDLeanCM.CM01A.countModel_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9207504Z info: BSDLeanCM/Axioms.lean:13:0: 'BSDLeanCM.CM01A.localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9237814Z info: BSDLeanCM/Axioms.lean:14:0: 'BSDLeanCM.CM01A.curve_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9267762Z info: BSDLeanCM/Axioms.lean:15:0: 'BSDLeanCM.CM01A.curve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9269006Z info: BSDLeanCM/Axioms.lean:16:0: 'BSDLeanCM.CM01A.officialEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9297712Z info: BSDLeanCM/Axioms.lean:17:0: 'BSDLeanCM.CM01A.official_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9327541Z info: BSDLeanCM/Axioms.lean:18:0: 'BSDLeanCM.CM01A.official_localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9357670Z info: BSDLeanCM/Axioms.lean:19:0: 'BSDLeanCM.EulerBridge.card_point_variableChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9358722Z info: BSDLeanCM/Axioms.lean:20:0: 'BSDLeanCM.EulerBridge.minimal_good_and_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9387533Z info: BSDLeanCM/Axioms.lean:21:0: 'BSDLeanCM.EulerBridge.curveQ_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9417547Z info: BSDLeanCM/Axioms.lean:22:0: 'BSDLeanCM.EulerBridge.localPolynomial_curveQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9447628Z ℹ [8932/8949] Built BSDLeanCM.AxiomsCM01C (4.1s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9448469Z info: BSDLeanCM/AxiomsCM01C.lean:7:0: 'BSDLeanCM.CM01B.card_cubeRoots_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9477564Z info: BSDLeanCM/AxiomsCM01C.lean:8:0: 'BSDLeanCM.CM01B.card_cubeRoots_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9507584Z info: BSDLeanCM/AxiomsCM01C.lean:9:0: 'BSDLeanCM.CM01B.chi_eq_one_iff_isCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9527581Z info: BSDLeanCM/AxiomsCM01C.lean:10:0: 'BSDLeanCM.CM01B.card_cubeRoots_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9537521Z info: BSDLeanCM/AxiomsCM01C.lean:11:0: 'BSDLeanCM.CM01B.Examples.examples_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9567589Z info: BSDLeanCM/AxiomsCM01C.lean:12:0: 'BSDLeanCM.CM01B.Examples.examples_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9597608Z info: BSDLeanCM/AxiomsCM01C.lean:13:0: 'BSDLeanCM.CM01B.Examples.examples_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9618581Z info: BSDLeanCM/AxiomsCM01C.lean:16:0: 'BSDLeanCM.CM01C.ω_sq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9627665Z info: BSDLeanCM/AxiomsCM01C.lean:17:0: 'BSDLeanCM.CM01C.conj_ω' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9657538Z info: BSDLeanCM/AxiomsCM01C.lean:18:0: 'BSDLeanCM.CM01C.exists_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9687455Z info: BSDLeanCM/AxiomsCM01C.lean:19:0: 'BSDLeanCM.CM01C.norm_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9688528Z info: BSDLeanCM/AxiomsCM01C.lean:20:0: 'BSDLeanCM.CM01C.jacobiSum_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9717547Z info: BSDLeanCM/AxiomsCM01C.lean:21:0: 'BSDLeanCM.CM01C.jacobiSum_mul_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9747959Z info: BSDLeanCM/AxiomsCM01C.lean:22:0: 'BSDLeanCM.CM01C.jacobiSum_eisenstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:34.9777492Z info: BSDLeanCM/AxiomsCM01C.lean:23:0: 'BSDLeanCM.CM01C.ap_eisenstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:35.4078247Z ✔ [8935/8949] Built BSDLeanCM.SanityGlobal (4.6s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:35.4137731Z ✔ [8936/8949] Built BSDLeanCM.Sanity (4.6s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:38.7098858Z ℹ [8938/8949] Built BSDLeanCM.AxiomsGlobal (3.8s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:38.7128424Z info: BSDLeanCM/AxiomsGlobal.lean:5:0: 'BSDLeanCM.GlobalEulerBridge.curveKv_eq_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:38.7157971Z info: BSDLeanCM/AxiomsGlobal.lean:6:0: 'BSDLeanCM.GlobalEulerBridge.integralModel_curveKv' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:38.7159912Z info: BSDLeanCM/AxiomsGlobal.lean:7:0: 'BSDLeanCM.GlobalEulerBridge.curveRv_Δ_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:38.7187970Z info: BSDLeanCM/AxiomsGlobal.lean:8:0: 'BSDLeanCM.GlobalEulerBridge.curveKv_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:38.7217867Z info: BSDLeanCM/AxiomsGlobal.lean:9:0: 'BSDLeanCM.GlobalEulerBridge.card_residueField_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:38.7247648Z info: BSDLeanCM/AxiomsGlobal.lean:10:0: 'BSDLeanCM.GlobalEulerBridge.card_reduction_curveKv' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:38.7249124Z info: BSDLeanCM/AxiomsGlobal.lean:11:0: 'BSDLeanCM.GlobalEulerBridge.localPolynomial_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:38.7277751Z info: BSDLeanCM/AxiomsGlobal.lean:12:0: 'BSDLeanCM.GlobalEulerBridge.localEulerFactor_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:38.7307828Z info: BSDLeanCM/AxiomsGlobal.lean:13:0: 'BSDLeanCM.GlobalEulerBridge.localPolynomial_global_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.1108680Z ✔ [8939/8949] Built BSDLeanCM.SanityCM01C (4.2s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4118192Z ℹ [8940/8949] Built BSDLeanCM.AxiomsCM01B (3.0s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4129265Z info: BSDLeanCM/AxiomsCM01B.lean:5:0: 'BSDLeanCM.CM01B.exists_cubicChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4178093Z info: BSDLeanCM/AxiomsCM01B.lean:6:0: 'BSDLeanCM.CM01B.card_cubeRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4207720Z info: BSDLeanCM/AxiomsCM01B.lean:7:0: 'BSDLeanCM.CM01B.card_sqrts' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4227964Z info: BSDLeanCM/AxiomsCM01B.lean:8:0: 'BSDLeanCM.CM01B.card_wSolutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4257581Z info: BSDLeanCM/AxiomsCM01B.lean:9:0: 'BSDLeanCM.CM01B.jacobiSum_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4287585Z info: BSDLeanCM/AxiomsCM01B.lean:10:0: 'BSDLeanCM.CM01B.lam_negcN' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4310085Z info: BSDLeanCM/AxiomsCM01B.lean:11:0: 'BSDLeanCM.CM01B.chi_cN' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4347493Z info: BSDLeanCM/AxiomsCM01B.lean:12:0: 'BSDLeanCM.CM01B.apE_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4367813Z info: BSDLeanCM/AxiomsCM01B.lean:13:0: 'BSDLeanCM.CM01B.ap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4407614Z info: BSDLeanCM/AxiomsCM01B.lean:14:0: 'BSDLeanCM.CM01B.ap_formula_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4437508Z info: BSDLeanCM/AxiomsCM01B.lean:15:0: 'BSDLeanCM.CM01BGlobal.localPolynomial_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.4467630Z info: BSDLeanCM/AxiomsCM01B.lean:16:0: 'BSDLeanCM.CM01BGlobal.localPolynomial_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:39.7107762Z ✔ [8942/8949] Built BSDLeanCM.SanityCM01B (4.3s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8158041Z ℹ [8943/8949] Built BSDLeanCM.AxiomsCM01D (3.7s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8188486Z info: BSDLeanCM/AxiomsCM01D.lean:5:0: 'BSDLeanCM.CM01D.ap_sq_add_three_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8247791Z info: BSDLeanCM/AxiomsCM01D.lean:6:0: 'BSDLeanCM.CM01D.apE_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8277557Z info: BSDLeanCM/AxiomsCM01D.lean:7:0: 'BSDLeanCM.CM01D.ap_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8307923Z info: BSDLeanCM/AxiomsCM01D.lean:8:0: 'BSDLeanCM.CM01D.abs_ap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8367564Z info: BSDLeanCM/AxiomsCM01D.lean:9:0: 'BSDLeanCM.CM01D.exists_of_pow_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8398083Z info: BSDLeanCM/AxiomsCM01D.lean:10:0: 'BSDLeanCM.CM01D.localPolynomial_eq_one_of_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8427709Z info: BSDLeanCM/AxiomsCM01D.lean:11:0: 'BSDLeanCM.CM01D.twelve_dvd_padicValInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8457883Z info: BSDLeanCM/AxiomsCM01D.lean:12:0: 'BSDLeanCM.CM01D.curveRv_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8459017Z info: BSDLeanCM/AxiomsCM01D.lean:13:0: 'BSDLeanCM.CM01D.curveKv_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8487367Z info: BSDLeanCM/AxiomsCM01D.lean:14:0: 'BSDLeanCM.CM01D.padicValInt_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8507618Z info: BSDLeanCM/AxiomsCM01D.lean:15:0: 'BSDLeanCM.CM01D.not_twelve_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8537766Z info: BSDLeanCM/AxiomsCM01D.lean:16:0: 'BSDLeanCM.CM01D.localPolynomial_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:42.8547803Z info: BSDLeanCM/AxiomsCM01D.lean:17:0: 'BSDLeanCM.CM01D.localEulerFactor_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:43.4158663Z ✔ [8944/8949] Built BSDLeanCM.SanityCM01D (4.7s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:43.8177983Z ℹ [8945/8949] Built BSDLeanCM.AxiomsPlace (4.4s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:43.8179079Z info: BSDLeanCM/AxiomsPlace.lean:6:0: 'BSDLeanCM.GlobalEulerBridge.pv_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:43.8180166Z info: BSDLeanCM/AxiomsPlace.lean:7:0: 'BSDLeanCM.GlobalEulerBridge.pv_eq_iff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:43.8181473Z info: BSDLeanCM/AxiomsPlace.lean:8:0: 'BSDLeanCM.GlobalEulerBridge.localPolynomial_global_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:43.8227831Z info: BSDLeanCM/AxiomsPlace.lean:9:0: 'BSDLeanCM.GlobalEulerBridge.localEulerFactor_global_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:43.8257551Z info: BSDLeanCM/AxiomsPlace.lean:19:0: 'five_mem_v5' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:44.4160402Z ✔ [8946/8949] Built BSDLeanCM.SanityCM01E (4.7s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7220418Z ℹ [8947/8949] Built BSDLeanCM.AxiomsCM01E (3.0s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7221126Z info: BSDLeanCM/AxiomsCM01E.lean:5:0: 'BSDLeanCM.CM01E.good_and_card_of_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7222124Z info: BSDLeanCM/AxiomsCM01E.lean:6:0: 'BSDLeanCM.CM01E.oddW_Δ' depends on axioms: [propext, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7222788Z info: BSDLeanCM/AxiomsCM01E.lean:7:0: 'BSDLeanCM.CM01E.card_oddW_two_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7223390Z info: BSDLeanCM/AxiomsCM01E.lean:8:0: 'BSDLeanCM.CM01E.eOdd_spec' depends on axioms: [propext]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7223999Z info: BSDLeanCM/AxiomsCM01E.lean:9:0: 'BSDLeanCM.CM01E.four_mul_eOdd' depends on axioms: [propext]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7224599Z info: BSDLeanCM/AxiomsCM01E.lean:10:0: 'BSDLeanCM.CM01E.neg_eOdd_zmod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7225303Z info: BSDLeanCM/AxiomsCM01E.lean:11:0: 'BSDLeanCM.CM01E.C2_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7226077Z info: BSDLeanCM/AxiomsCM01E.lean:12:0: 'BSDLeanCM.CM01E.oddR_Δ_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7226938Z info: BSDLeanCM/AxiomsCM01E.lean:13:0: 'BSDLeanCM.CM01E.oddK_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7227643Z info: BSDLeanCM/AxiomsCM01E.lean:14:0: 'BSDLeanCM.CM01E.card_reduction_oddK' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7228387Z info: BSDLeanCM/AxiomsCM01E.lean:15:0: 'BSDLeanCM.CM01E.localPolynomial_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7229111Z info: BSDLeanCM/AxiomsCM01E.lean:16:0: 'BSDLeanCM.CM01E.localEulerFactor_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7229825Z info: BSDLeanCM/AxiomsCM01E.lean:17:0: 'BSDLeanCM.CM01E.localPolynomial_cubeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7230420Z ℹ [8948/8949] Built BSDLeanCM.AxiomsCM01F (2.9s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7230991Z info: BSDLeanCM/AxiomsCM01F.lean:5:0: 'BSDLeanCM.CM01F.not_mult_of_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7231749Z info: BSDLeanCM/AxiomsCM01F.lean:6:0: 'BSDLeanCM.CM01F.localPolynomial_smul_of_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7232422Z info: BSDLeanCM/AxiomsCM01F.lean:7:0: 'BSDLeanCM.CM01F.Cm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7233157Z info: BSDLeanCM/AxiomsCM01F.lean:8:0: 'BSDLeanCM.CM01F.localPolynomial_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7234043Z info: BSDLeanCM/AxiomsCM01F.lean:9:0: 'BSDLeanCM.CM01F.localEulerFactor_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7234735Z info: BSDLeanCM/AxiomsCM01F.lean:10:0: 'BSDLeanCM.CM01F.LFunction_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7235476Z info: BSDLeanCM/AxiomsCM01F.lean:11:0: 'BSDLeanCM.CM01F.localPolynomial_of_val_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7236166Z info: BSDLeanCM/AxiomsCM01F.lean:12:0: 'BSDLeanCM.CM01F.cubeReduce_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:46.7236949Z info: BSDLeanCM/AxiomsCM01F.lean:13:0: 'BSDLeanCM.CM01F.localPolynomial_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:47.5231154Z ✔ [8949/8949] Built BSDLeanCM.SanityCM01F (3.0s)
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:47.5303648Z Build completed successfully (8949 jobs).
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:47.5513749Z leanchecker BSDLeanCM.Axioms
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:51.6795610Z leanchecker BSDLeanCM.AxiomsCM01B
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:55.7580758Z leanchecker BSDLeanCM.AxiomsCM01C
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:46:59.7864037Z leanchecker BSDLeanCM.AxiomsCM01D
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:03.8025889Z leanchecker BSDLeanCM.AxiomsCM01E
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:07.7719723Z leanchecker BSDLeanCM.AxiomsCM01F
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:11.7807313Z leanchecker BSDLeanCM.AxiomsGlobal
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:15.7415198Z leanchecker BSDLeanCM.AxiomsPlace
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:19.7111824Z leanchecker BSDLeanCM.CM01A
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:23.9090748Z leanchecker BSDLeanCM.CM01B
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:28.0511027Z leanchecker BSDLeanCM.CM01B01
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:32.0927347Z leanchecker BSDLeanCM.CM01BGlobal
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:36.1376129Z leanchecker BSDLeanCM.CM01C
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:40.1955484Z leanchecker BSDLeanCM.CM01D
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:44.3301256Z leanchecker BSDLeanCM.CM01E
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:48.4989043Z leanchecker BSDLeanCM.CM01F
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:52.5984152Z leanchecker BSDLeanCM.EulerBridge
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:47:56.7986493Z leanchecker BSDLeanCM.GlobalEulerBridge
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:48:00.9411788Z leanchecker BSDLeanCM.GlobalPlace
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:48:04.9967034Z leanchecker BSDLeanCM.Sanity
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:48:09.0021427Z leanchecker BSDLeanCM.SanityCM01B
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:48:13.1208431Z leanchecker BSDLeanCM.SanityCM01C
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:48:17.1245071Z leanchecker BSDLeanCM.SanityCM01D
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:48:21.1792338Z leanchecker BSDLeanCM.SanityCM01E
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:48:25.1709054Z leanchecker BSDLeanCM.SanityCM01F
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:48:29.1888560Z leanchecker BSDLeanCM.SanityGlobal
+build	Kernel replay of every module (leanchecker)	2026-12-22T19:48:33.3027355Z leanchecker passed on 26 modules.
+build	Axioms (fails on sorryAx or any non-standard axiom)	﻿2026-12-22T19:48:33.3055807Z ##[group]Run bash scripts/check_axioms.sh
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:33.3056167Z ^[[36;1mbash scripts/check_axioms.sh^[[0m
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:33.3085150Z shell: /usr/bin/bash -e {0}
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:33.3085454Z ##[endgroup]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5490132Z == BSDLeanCM/Axioms.lean
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5490787Z 'BSDLeanCM.CM01A.cubeInvExp_spec' depends on axioms: [propext, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5491623Z 'BSDLeanCM.CM01A.cubeInv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5492358Z 'BSDLeanCM.CM01A.cubeInv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5493076Z 'BSDLeanCM.CM01A.cube_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5493772Z 'BSDLeanCM.CM01A.affineEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5494381Z 'BSDLeanCM.CM01A.affine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5495111Z 'BSDLeanCM.CM01A.countModel_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5495823Z 'BSDLeanCM.CM01A.localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5496885Z 'BSDLeanCM.CM01A.curve_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5497446Z 'BSDLeanCM.CM01A.curve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5498416Z 'BSDLeanCM.CM01A.officialEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5499078Z 'BSDLeanCM.CM01A.official_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5499803Z 'BSDLeanCM.CM01A.official_localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5500628Z 'BSDLeanCM.EulerBridge.card_point_variableChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5501444Z 'BSDLeanCM.EulerBridge.minimal_good_and_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5502332Z 'BSDLeanCM.EulerBridge.curveQ_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:36.5503222Z 'BSDLeanCM.EulerBridge.localPolynomial_curveQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7507194Z == BSDLeanCM/AxiomsCM01B.lean
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7508128Z 'BSDLeanCM.CM01B.exists_cubicChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7508912Z 'BSDLeanCM.CM01B.card_cubeRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7509662Z 'BSDLeanCM.CM01B.card_sqrts' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7510274Z 'BSDLeanCM.CM01B.card_wSolutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7510771Z 'BSDLeanCM.CM01B.jacobiSum_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7511311Z 'BSDLeanCM.CM01B.lam_negcN' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7511791Z 'BSDLeanCM.CM01B.chi_cN' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7512255Z 'BSDLeanCM.CM01B.apE_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7512735Z 'BSDLeanCM.CM01B.ap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7513256Z 'BSDLeanCM.CM01B.ap_formula_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7513806Z 'BSDLeanCM.CM01BGlobal.localPolynomial_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:39.7514390Z 'BSDLeanCM.CM01BGlobal.localPolynomial_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9573842Z == BSDLeanCM/AxiomsCM01C.lean
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9574602Z 'BSDLeanCM.CM01B.card_cubeRoots_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9575171Z 'BSDLeanCM.CM01B.card_cubeRoots_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9576143Z 'BSDLeanCM.CM01B.chi_eq_one_iff_isCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9577016Z 'BSDLeanCM.CM01B.card_cubeRoots_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9577763Z 'BSDLeanCM.CM01B.Examples.examples_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9578489Z 'BSDLeanCM.CM01B.Examples.examples_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9579153Z 'BSDLeanCM.CM01B.Examples.examples_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9581593Z 'BSDLeanCM.CM01C.ω_sq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9582436Z 'BSDLeanCM.CM01C.conj_ω' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9583127Z 'BSDLeanCM.CM01C.exists_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9583880Z 'BSDLeanCM.CM01C.norm_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9584632Z 'BSDLeanCM.CM01C.jacobiSum_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9585408Z 'BSDLeanCM.CM01C.jacobiSum_mul_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9586515Z 'BSDLeanCM.CM01C.jacobiSum_eisenstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:42.9592968Z 'BSDLeanCM.CM01C.ap_eisenstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1427557Z == BSDLeanCM/AxiomsCM01D.lean
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1428456Z 'BSDLeanCM.CM01D.ap_sq_add_three_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1429139Z 'BSDLeanCM.CM01D.apE_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1429774Z 'BSDLeanCM.CM01D.ap_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1430422Z 'BSDLeanCM.CM01D.abs_ap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1431082Z 'BSDLeanCM.CM01D.exists_of_pow_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1432179Z 'BSDLeanCM.CM01D.localPolynomial_eq_one_of_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1432793Z 'BSDLeanCM.CM01D.twelve_dvd_padicValInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1433327Z 'BSDLeanCM.CM01D.curveRv_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1433860Z 'BSDLeanCM.CM01D.curveKv_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1434416Z 'BSDLeanCM.CM01D.padicValInt_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1434927Z 'BSDLeanCM.CM01D.not_twelve_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1435477Z 'BSDLeanCM.CM01D.localPolynomial_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:46.1436061Z 'BSDLeanCM.CM01D.localEulerFactor_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3287111Z == BSDLeanCM/AxiomsCM01E.lean
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3287924Z 'BSDLeanCM.CM01E.good_and_card_of_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3288760Z 'BSDLeanCM.CM01E.oddW_Δ' depends on axioms: [propext, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3289276Z 'BSDLeanCM.CM01E.card_oddW_two_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3289854Z 'BSDLeanCM.CM01E.eOdd_spec' depends on axioms: [propext]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3290329Z 'BSDLeanCM.CM01E.four_mul_eOdd' depends on axioms: [propext]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3290895Z 'BSDLeanCM.CM01E.neg_eOdd_zmod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3291502Z 'BSDLeanCM.CM01E.C2_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3292705Z 'BSDLeanCM.CM01E.oddR_Δ_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3293365Z 'BSDLeanCM.CM01E.oddK_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3294073Z 'BSDLeanCM.CM01E.card_reduction_oddK' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3294814Z 'BSDLeanCM.CM01E.localPolynomial_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3295553Z 'BSDLeanCM.CM01E.localEulerFactor_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:49.3296368Z 'BSDLeanCM.CM01E.localPolynomial_cubeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:52.5008966Z == BSDLeanCM/AxiomsCM01F.lean
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:52.5009886Z 'BSDLeanCM.CM01F.not_mult_of_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:52.5010737Z 'BSDLeanCM.CM01F.localPolynomial_smul_of_c₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:52.5011482Z 'BSDLeanCM.CM01F.Cm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:52.5012165Z 'BSDLeanCM.CM01F.localPolynomial_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:52.5012886Z 'BSDLeanCM.CM01F.localEulerFactor_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:52.5014007Z 'BSDLeanCM.CM01F.LFunction_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:52.5014817Z 'BSDLeanCM.CM01F.localPolynomial_of_val_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:52.5015512Z 'BSDLeanCM.CM01F.cubeReduce_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:52.5016193Z 'BSDLeanCM.CM01F.localPolynomial_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:55.6726317Z == BSDLeanCM/AxiomsGlobal.lean
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:55.6727323Z 'BSDLeanCM.GlobalEulerBridge.curveKv_eq_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:55.6728482Z 'BSDLeanCM.GlobalEulerBridge.integralModel_curveKv' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:55.6729832Z 'BSDLeanCM.GlobalEulerBridge.curveRv_Δ_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:55.6730776Z 'BSDLeanCM.GlobalEulerBridge.curveKv_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:55.6731670Z 'BSDLeanCM.GlobalEulerBridge.card_residueField_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:55.6732484Z 'BSDLeanCM.GlobalEulerBridge.card_reduction_curveKv' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:55.6733320Z 'BSDLeanCM.GlobalEulerBridge.localPolynomial_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:55.6734067Z 'BSDLeanCM.GlobalEulerBridge.localEulerFactor_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:55.6734809Z 'BSDLeanCM.GlobalEulerBridge.localPolynomial_global_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:58.9151568Z == BSDLeanCM/AxiomsPlace.lean
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:58.9152508Z 'BSDLeanCM.GlobalEulerBridge.pv_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:58.9153388Z 'BSDLeanCM.GlobalEulerBridge.pv_eq_iff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:58.9154225Z 'BSDLeanCM.GlobalEulerBridge.localPolynomial_global_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:58.9155037Z 'BSDLeanCM.GlobalEulerBridge.localEulerFactor_global_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:58.9155613Z 'five_mem_v5' depends on axioms: [propext, Classical.choice, Quot.sound]
+build	Axioms (fails on sorryAx or any non-standard axiom)	2026-12-22T19:48:58.9260807Z Axiom check passed: all 93 theorems use only standard axioms.
+build	Post Run actions/checkout@v4	﻿2026-12-22T19:48:58.9456151Z Post job cleanup.
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0077423Z [command]/usr/bin/git version
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0105615Z git version 2.56.1
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0128718Z Temporarily overriding HOME='/home/runner/work/_temp/b9bbb0f0-ee6e-4d9a-885a-735310189c15' before making global git config changes
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0129551Z Adding repository directory to the temporary git global config as a safe directory
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0132202Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cubic-twist-euler-factors-lean/cubic-twist-euler-factors-lean
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0160264Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0182558Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0383356Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0399915Z http.https://github.com/.extraheader
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0406459Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0430218Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0601744Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Run actions/checkout@v4	2026-12-22T19:48:59.0623151Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Complete job	﻿2026-12-22T19:48:59.0905959Z Cleaning up orphan processes
+build	Complete job	2026-12-22T19:48:59.1170377Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

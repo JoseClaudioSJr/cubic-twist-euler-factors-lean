@@ -1,3 +1,6 @@
 .lake/
 *.zip
 ENVIAR_*/
+paper/*.aux
+paper/*.log
+paper/*.out

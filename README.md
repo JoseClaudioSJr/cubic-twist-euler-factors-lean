@@ -37,6 +37,18 @@ and `1` otherwise.
 `Axioms*.lean` print the axioms of the main theorems; `Sanity*.lean` are non-vacuity checks
 (e.g. `p = 7`, `N = 1`; `L(E_8) = L(E_1)`).
 
+## Documentation
+
+* [`docs/MATHEMATICS.md`](docs/MATHEMATICS.md): every result in ordinary notation, with its Lean name.
+* [`docs/PRIOR_WORK.md`](docs/PRIOR_WORK.md): related formalizations and the scope of originality.
+* [`paper/paper.pdf`](paper/paper.pdf): draft paper, *Formalizing Local Euler Factors of Cubic Twists
+  of Elliptic Curves in Lean 4*.
+* [`REPRODUCE.md`](REPRODUCE.md): step-by-step reproduction; `MANIFEST.sha256`: file hashes.
+* `logs/final/`: clean build, axiom and leanchecker logs from 22 Dec 2026, and the CI log of the
+  independent Linux build.
+
+Status: **frozen** (CM01A–CM01F). No further modules are planned.
+
 ## Reproduce
 
     lake exe cache get

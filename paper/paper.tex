@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\setmonofont{Menlo}[Scale=0.85]
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,
+  keepspaces=true,escapeinside={(*@}{@*)},frame=single,framerule=0.3pt,xleftmargin=4pt,xrightmargin=4pt}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Formalizing Local Euler Factors of Cubic Twists\\ of Elliptic Curves in Lean 4}
+\author{[Author names to be completed]}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize, in Lean~4 with Mathlib, every local Euler factor of the formal $L$-function of
+the elliptic curves $E_N : y^2 = x^3 - 432N^2$ over $\Q$, for every nonzero integer $N$.
+These curves are the cubic twists $x^3+y^3=N$ of the Fermat cubic and have complex
+multiplication by $\Z[\omega]$. The statements concern Mathlib's own definitions
+(\lean{WeierstrassCurve.localPolynomial}, \lean{localEulerFactor},
+\lean{LFunction}) rather than a parallel model. At good primes we prove
+$a_p = -2\,\mathrm{Re}\bigl(\chi(N)^2 J(\chi,\chi)\bigr)$ for a cubic character $\chi$, express
+it through an Eisenstein integer of norm $p$, and derive the Hasse bound $a_p^2 \le 4p$ for
+the family. At bad places we show that the local polynomial is $1$ (additive reduction),
+except at $p=2$ for $N$ odd, where a non-minimal model hides good reduction with local
+polynomial $1+2T^2$. We prove that the formal $L$-function is invariant under cubic factors,
+$L(E_{m^3M}) = L(E_M)$, and obtain a complete classification of the local polynomials. The
+development has about 2{,}500 lines, no \lean{sorry}, and depends only on Lean's three standard
+axioms. We make no claim about analytic continuation, the functional equation, or the
+Birch--Swinnerton-Dyer conjecture.
+\end{abstract}
+
+\section{Introduction}
+
+The $L$-function of an elliptic curve $E/\Q$ is an Euler product
+$L(E,s) = \prod_p P_p(p^{-s})^{-1}$ whose local polynomials $P_p(T)$ encode the reduction of
+$E$ at $p$: $P_p = 1 - a_pT + pT^2$ with $a_p = p+1-\#\tilde E(\F_p)$ at good primes, and
+$P_p \in \{1-T,\,1+T,\,1\}$ at bad primes, according to split multiplicative, nonsplit
+multiplicative or additive reduction. Mathlib now contains this definition: for a Weierstrass
+curve over a nonarchimedean local field it defines \lean{localPolynomial} from a minimal
+model, and for a curve over a number field it defines \lean{LFunction} as the formal Dirichlet
+series (an \lean{ArithmeticFunction}) given by the Euler product over finite places.
+
+A definition becomes useful once it is computed for concrete curves. Computing it is not
+automatic: the local polynomial is defined through a minimal model, the reduction type and the
+residue-field point count, and each must be connected to elementary arithmetic. This paper
+carries out that computation for an infinite family with complex multiplication:
+\[
+  E_N : y^2 = x^3 - 432N^2, \qquad N \in \Z\setminus\{0\}.
+\]
+$E_1$ is a model of $x^3+y^3=1$, and $E_N$ is a model of $x^3+y^3=N$. The family is classical
+(Gauss's count of points on $x^3+y^3=1$; Ireland--Rosen~\cite{IR}, Ch.~8 and~18).
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item A bridge from Mathlib's official \lean{localPolynomial} to an explicit point count:
+  if an integral model has unit discriminant, it is minimal, has good reduction, and the
+  official local polynomial is $1-(q+1-\#\tilde E(k))T+qT^2$. The bridge also covers a
+  model reached by a change of variables (needed at $p=2$).
+  \item The point count of $E_N$ over $\F_p$: $a_p=0$ for $p\equiv 2 \pmod 3$, and
+  $a_p = -2\,\mathrm{Re}(\chi(N)^2J(\chi,\chi))$ for $p\equiv 1\pmod 3$, with $\chi$ a cubic
+  character and $J$ Mathlib's Jacobi sum.
+  \item The Eisenstein-integer form: $J(\chi,\chi) = a+b\omega$ with $a\equiv-1$,
+  $b\equiv 0 \pmod 3$, $a^2-ab+b^2=p$, and $a_p = d-2c$ where $\chi(N)^2J(\chi,\chi)=c+d\omega$.
+  The Hasse bound $a_p^2\le 4p$ for the family follows.
+  \item The bad places: a general lemma (if $c_4 = 0$ and $v(\Delta)\not\equiv 0 \pmod{12}$,
+  the official local polynomial is $1$), its application at $p=3$ and at $p$ with
+  $3\nmid v_p(N)$, and the good reduction at $p=2$ for odd $N$.
+  \item Invariance of the official local polynomial under changes of variables when $c_4=0$,
+  the identity $L(E_{m^3M}) = L(E_M)$, and the classification of all local polynomials of
+  $E_N$ for every $N\neq 0$ (Theorem~\ref{thm:general}).
+\end{enumerate}
+
+The code is public at
+\url{https://github.com/JoseClaudioSJr/cubic-twist-euler-factors-lean}, built on Lean
+\lean{v4.34.1} and Mathlib commit \lean{d13f23b7}.
+
+\section{Setting in Mathlib}
+
+For a field $K$ with a valuation ring $R$ (here the completion $\Q_v$ of $\Q$ at a finite
+place $v$ and its ring of integers), Mathlib provides \lean{IsIntegral}, \lean{IsMinimal},
+\lean{integralModel}, \lean{HasGoodReduction}, \lean{reduction}, and
+\lean{localPolynomial R : WeierstrassCurve K -> Polynomial Z}. For $E/\Q$ the function
+\lean{E.LFunction} is the arithmetic function whose Euler factor at the place $v$ is built from
+\lean{(E.baseChange (v.adicCompletion Q)).localPolynomial (v.adicCompletionIntegers Q)}.
+
+We work with three incarnations of $E_N$: over \lean{ZMod p} (point counts), over
+$\Z_p\subset\Q_p$ (the local bridge), and over $\Q$, together with the curve
+\lean{curveKv v N}, which is literally the base change that occurs inside
+\lean{(curveRat N).LFunction}; this identification is checked by \lean{rfl}. We write
+$p = $ \lean{pv v} for the prime below $v$, and prove
+\lean{pv v = p <-> (p : O Q) in v.asIdeal}.
+
+All point counts use Mathlib's \lean{WeierstrassCurve.Affine.Point} type, which includes the
+point at infinity, so $\#\tilde E(\F_p)$ is the projective count.
+
+\section{Point counts and Jacobi sums}
+
+\begin{proposition}[\lean{CM01A.official\_localTrace\_eq\_zero}]
+If $p\equiv 2\pmod 3$ and $p\nmid 6N$, then $\#E_N(\F_p)=p+1$, i.e.\ $a_p=0$.
+\end{proposition}
+The proof is the classical one: $x\mapsto x^3$ is a bijection of $\F_p$ (with explicit inverse
+$x\mapsto x^{(2p-1)/3}$), so $(x,y)\mapsto y$ is a bijection from the affine solutions to $\F_p$.
+
+\begin{theorem}[\lean{CM01B.ap\_formula}, \lean{ap\_formula\_re}]\label{thm:jacobi}
+Let $p\nmid 6N$ and let $\chi$ be a multiplicative character of $\F_p$ with $\chi^3=1$,
+$\chi\neq 1$. Then
+\[
+a_p(E_N) = -\bigl(\chi(N)^2J(\chi,\chi) + \bar\chi(N)^2J(\bar\chi,\bar\chi)\bigr)
+         = -2\,\mathrm{Re}\bigl(\chi(N)^2 J(\chi,\chi)\bigr).
+\]
+\end{theorem}
+\noindent The formal proof counts the affine solutions of $y^2=x^3+D$ as
+$\sum_{w}\#\{x:x^3=w\}\cdot\#\{y:y^2=w+D\}$. Both factors are written with characters,
+$\#\{x:x^3=w\}=1+\chi(w)+\chi^2(w)$ and $\#\{y:y^2=u\}=1+\lambda(u)$ with $\lambda$ the quadratic
+character, and the cross terms become $J(\chi,\lambda)$, which equals $\chi(4)J(\chi,\chi)$
+(\lean{jacobiSum\_lam}). The value $\chi(-432N^2)=\chi(2)\chi(N)^2$ and
+$\lambda(-432N^2)=1$ for $p\equiv 1 \pmod 3$ give the stated form. The original plan counted
+points on the cubic $r^3+s^3=N$; counting directly on the Weierstrass model avoids a second
+transport and matches the object \lean{localPolynomial} uses.
+
+\begin{theorem}[\lean{CM01C.jacobiSum\_eisenstein}, \lean{ap\_eisenstein}]
+With $\omega=e^{2\pi i/3}$ and $\chi$ as above, $J(\chi,\chi)=a+b\omega$ with $a,b\in\Z$,
+$3\mid a+1$, $3\mid b$ and $a^2-ab+b^2=p$. Moreover $\chi(N)^2J(\chi,\chi)=c+d\omega$ with
+$c^2-cd+d^2=p$ and $a_p(E_N)=d-2c$.
+\end{theorem}
+The congruences come from Mathlib's \lean{exists\_jacobiSum\_eq\_neg\_one\_add}, which writes
+$J$ as $-1+3z$ with $z\in\Z[\omega]$; the norm comes from $J\bar J=p$.
+
+\begin{theorem}[\lean{CM01D.ap\_sq\_le}, \lean{abs\_ap\_le}]
+For $p\nmid 6N$: $a_p(E_N)^2\le 4p$, so $|a_p(E_N)|\le 2\sqrt p$.
+\end{theorem}
+For $p\equiv1\pmod3$ this follows from $a_p^2+3d^2=4p$
+(\lean{ap\_sq\_add\_three\_sq}), a rewriting of $c^2-cd+d^2=p$; for $p\equiv 2$, $a_p=0$.
+This is a family-specific proof; the general Hasse bound is formalized
+elsewhere~\cite{cslibHasse}.
+
+\section{From point counts to the official local polynomial}
+
+\begin{lemma}[\lean{EulerBridge.minimal\_good\_and\_card}]
+Let $R$ be a complete discrete valuation ring with fraction field $K$ and finite residue field
+$k$, and let $W/K$ have an integral model whose discriminant is a unit. Then that model is
+minimal, $W$ has good reduction, and
+$\mathrm{localPolynomial}_R(W)=1-(\#k+1-\#\tilde W(k))T+\#k\,T^2$.
+\end{lemma}
+
+Two transport lemmas make this usable: the point count is invariant under a ring isomorphism
+of the base field (\lean{card\_point\_map}), which identifies the residue field of
+$\Z_p$, or of $\mathcal O_{\Q_v}$, with \lean{ZMod p}; and it is invariant under a change of
+variables (\lean{card\_point\_variableChange}). The second gives \lean{good\_and\_card\_of\_smul},
+the bridge for a model reached by a change of variables.
+
+\begin{proposition}[\lean{CM01BGlobal.localPolynomial\_good}]
+For every finite place $v$ with $p\nmid 6N$, the local polynomial of $E_N$ at $v$ is
+$1-a_p(E_N)T+pT^2$.
+\end{proposition}
+
+\paragraph{Additive places.} For curves with $c_4=0$ (all $E_N$), reduction is never
+multiplicative, and good reduction requires $\Delta = r^{12}\cdot\text{unit}$ for some $r$.
+
+\begin{lemma}[\lean{CM01D.localPolynomial\_eq\_one\_of\_c₄}]
+If $c_4(W)=0$ and $\Delta(W)$ is not of the form $r^{12}u$ with $u\in R^\times$, then
+$\mathrm{localPolynomial}_R(W)=1$.
+\end{lemma}
+Since $v_p(\Delta(E_N)) = v_p(2^{12}3^9N^4)$, this applies at $p=3$ for every $N$
+($v_3(\Delta)=9+4v_3(N)$) and at every $p$ with $3\nmid v_p(N)$
+(\lean{localPolynomial\_additive}).
+
+\paragraph{The prime 2.} For odd $N$, $E_N$ is not minimal at $2$. The change of variables
+$(u,r,s,t)=(2,0,0,4)$ gives
+\[
+  y^2 + y = x^3 - \tfrac{27N^2+1}{4},
+\]
+whose discriminant $-27(27N^2)^2=-3^9N^4$ is a $2$-adic unit, and whose reduction is
+$y^2+y=x^3+1$ over $\F_2$, with $3$ points.
+
+\begin{proposition}[\lean{CM01E.localPolynomial\_two\_odd}]
+If $p=2$ and $N$ is odd, the local polynomial of $E_N$ at $2$ is $1+2T^2$.
+\end{proposition}
+
+\section{Cubic invariance and the complete classification}
+
+\begin{lemma}[\lean{CM01F.localPolynomial\_smul\_of\_c₄}]
+If $c_4(W)=0$, then $\mathrm{localPolynomial}_R(C\cdot W)=\mathrm{localPolynomial}_R(W)$ for
+every change of variables $C$ over $K$.
+\end{lemma}
+\noindent Mathlib's definition is through an arbitrary minimal model, so this invariance is
+expected; we prove it for $c_4=0$, the case we need, where good reduction and its point count
+are the only data.
+
+The change of variables $(x,y)\mapsto(m^2x,m^3y)$ maps $E_{m^3M}$ to $E_M$, which gives:
+
+\begin{theorem}[\lean{CM01F.LFunction\_cube}]
+For all integers $m\neq0$ and $M$: $L(E_{m^3M}) = L(E_M)$, as Mathlib formal $L$-functions.
+\end{theorem}
+
+\begin{theorem}[\lean{CM01F.localPolynomial\_general}]\label{thm:general}
+Let $N\neq 0$, let $v$ be a finite place of $\Q$ with prime $p$, and let
+$M = N/p^{3\lfloor v_p(N)/3\rfloor}$. The official local polynomial of $E_N$ at $v$ is
+\[
+\begin{cases}
+1-a_p(E_M)\,T+pT^2 & \text{if } p\nmid 6M,\\
+1+2T^2 & \text{if } p=2 \text{ and } M \text{ odd},\\
+1 & \text{otherwise.}
+\end{cases}
+\]
+\end{theorem}
+
+\noindent Together with Theorem~\ref{thm:jacobi}, this determines every Euler factor of
+$L(E_N)$. The Lean statement is:
+\begin{lstlisting}
+theorem localPolynomial_general {N : ℤ} (hN0 : N ≠ 0) :
+    (curveKv v N).localPolynomial Rv =
+      let M := cubeReduce (pv v) N
+      if ¬ ((pv v : ℕ) : ℤ) (*@$\mid$@*) 6 * M then
+        1 - C (apE (pv v) M) * X + C ((pv v : ℕ) : ℤ) * X ^ 2
+      else if pv v = 2 ∧ Odd M then 1 + C 2 * X ^ 2
+      else 1
+\end{lstlisting}
+
+\section{Verification}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Module & Lines & Content\\
+\midrule
+\lean{CM01A} & 163 & inert primes: $a_p=0$\\
+\lean{EulerBridge} & 317 & minimal model, good reduction, local bridge\\
+\lean{GlobalEulerBridge}, \lean{GlobalPlace} & 219 & places of $\Q$, \lean{LFunction}\\
+\lean{CM01B}, \lean{CM01BGlobal}, \lean{CM01B01} & 557 & Jacobi-sum formula, cubic residues\\
+\lean{CM01C} & 144 & Eisenstein integers\\
+\lean{CM01D} & 223 & Hasse bound, additive places\\
+\lean{CM01E} & 338 & $p=2$, cube-free classification\\
+\lean{CM01F} & 207 & cubic invariance, classification for all $N$\\
+\lean{Axioms*}, \lean{Sanity*} & 307 & axiom reports, non-vacuity checks\\
+\midrule
+Total & 2475 & 148 theorems\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item No \lean{sorry}, \lean{admit} or user axiom. Every \lean{\#print axioms} report (93 main
+theorems) lists only \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}; a script
+with a parser self-test fails on any other axiom.
+\item Every module is replayed in the kernel with \lean{leanchecker} (default mode, Mathlib
+trusted).
+\item Non-vacuity: \lean{Sanity*} files instantiate the theorems (e.g.\ $p=7$, $N=1$;
+explicit cubic characters for $p=7,13,19$; $L(E_8)=L(E_1)$).
+\item Independent recompilation: the continuous-integration workflow repeats the build, the
+axiom check and \lean{leanchecker} on a clean Linux machine for each push; run
+51152445512 (22 December 2026) passed all steps.
+\item Numerical cross-checks (Python brute force over many $(p,N)$, not proofs) agree with
+every formula.
+\end{itemize}
+
+\section{Related work}
+
+\paragraph{Mathlib.} The definitions of \lean{localPolynomial} and \lean{LFunction}, the
+Weierstrass-curve library (including the group law~\cite{AngdinataXu}), Jacobi sums with
+the normalization lemma \lean{exists\_jacobiSum\_eq\_neg\_one\_add}, and adic completions of
+$\Q$ are all used here without modification.
+
+\paragraph{Hasse bound.} A general proof of Hasse's bound for elliptic curves over finite
+fields, via Manin's argument, was merged into the cslib-frontier project in November
+2026~\cite{cslibHasse}. Our bound is restricted to $E_N$ and obtained from the Eisenstein norm.
+
+\paragraph{CM curves and L-functions.} The project \lean{hecke-cm}~\cite{heckecm} treats the
+congruent-number curves $y^2=x^3-d^2x$ ($j=1728$, CM by $\Z[i]$), computes point counts via a
+quartic Jacobi sum, identifies the $L$-function with Mathlib's through a Hecke character, and
+goes further than this work analytically (entire continuation, functional equation). Our
+family is the $j=0$ analogue, and our contribution is complementary: a complete and explicit
+description of the official local polynomials, including the non-minimal model at $2$ and the
+invariance under cubic factors, without analytic content. A project in the repository
+\lean{dashi\_lean4}~\cite{dashi} treats $y^2=x^3+1$ ($j=0$) with an action of $\Z[\omega]$ and
+cubic Jacobi sums; its own description (October 2026) marks the inert-prime factor $1+pT^2$ as
+done and the split-prime and global agreement as pending, and states that no kernel check had
+been made at that time. We have not verified its current state. Other projects use Mathlib's
+\lean{LFunction} for general statements, e.g.\ multiplicativity of its
+coefficients~\cite{atlas} and the Lean exports of OpenAI's proofs related to BSD, verified by
+Sutherland~\cite{openaiBSD}.
+
+\paragraph{Other systems.} Bartzia and Strub~\cite{BartziaStrub} formalized the group law of
+elliptic curves in Coq/SSReflect.
+
+\paragraph{Originality.} As far as we could determine (search up to 22 December 2026), this
+is the first kernel-checked computation of all local factors of Mathlib's official
+$L$-function for an infinite family of $j=0$ curves, including the bad places and the
+non-minimal model at~$2$, and the first formal statement of $L(E_{m^3M})=L(E_M)$ for this
+family. The underlying mathematics is classical.
+
+\section{Development process}
+
+The formalization was written by Claude (Anthropic) under the direction of the human author,
+and its statements, hashes and numerical tests were audited by a second model, GPT (OpenAI),
+in stages CM01A--CM01F; each stage was frozen after audit. Correctness rests on the Lean
+kernel, not on either model: the reader needs to check only that the statements in
+Section~5 express the intended mathematics.
+
+\section{Limitations}
+
+The $L$-function is formal: we prove nothing about convergence, continuation, the functional
+equation, modularity, ranks, or BSD. The Hasse bound is proved for this family only. The
+invariance lemma under changes of variables is proved under $c_4=0$.
+
+\begin{thebibliography}{9}
+\bibitem{IR} K.~Ireland and M.~Rosen, \emph{A Classical Introduction to Modern Number
+Theory}, 2nd ed., Springer GTM~84, 1990.
+\bibitem{AngdinataXu} D.~K.~Angdinata and J.~Xu, \emph{An Elementary Formal Proof of the
+Group Law on Weierstrass Elliptic Curves in any Characteristic}, ITP 2023, arXiv:2302.10640.
+\bibitem{BartziaStrub} E.-I.~Bartzia and P.-Y.~Strub, \emph{A Formal Library for Elliptic
+Curves in the Coq Proof Assistant}, ITP 2014.
+\bibitem{cslibHasse} K.~Seth, \emph{Point counting and Hasse's bound via Manin's proof},
+cslib-frontier pull request \#4071, November 2026.
+\bibitem{heckecm} patunz, \emph{hecke-cm}, \url{https://github.com/patunz/hecke-cm}, 2026.
+\bibitem{dashi} chboishabba, \emph{dashi\_lean4}, pull request \#69,
+\url{https://github.com/chboishabba/dashi_lean4/pull/69}, 2026.
+\bibitem{atlas} \emph{atlas-lean}, pull request \#12843,
+\url{https://github.com/facebookresearch/atlas-lean/pull/12843}, 2026.
+\bibitem{openaiBSD} A.~V.~Sutherland, \emph{Lean exports of OpenAI's proofs of weak BSD and
+related results}, \url{https://math.mit.edu/~drew/openai-bsd/}, December 2026.
+\end{thebibliography}
+
+\end{document}

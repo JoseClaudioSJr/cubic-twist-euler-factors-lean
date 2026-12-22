@@ -1,0 +1,14 @@
+✔ [8924/8936] Built BSDLeanCM.CM01A (13s)
+✔ [8925/8936] Built BSDLeanCM.EulerBridge (4.2s)
+✔ [8926/8936] Built BSDLeanCM.CM01B (4.4s)
+✔ [8927/8936] Built BSDLeanCM.CM01B01 (3.8s)
+✔ [8928/8936] Built BSDLeanCM.CM01C (3.9s)
+✔ [8929/8936] Built BSDLeanCM.GlobalEulerBridge (4.1s)
+✔ [8930/8936] Built BSDLeanCM.GlobalPlace (2.0s)
+✔ [8931/8936] Built BSDLeanCM.CM01BGlobal (2.0s)
+✔ [8932/8936] Built BSDLeanCM.CM01D (3.2s)
+✔ [8933/8936] Built BSDLeanCM.CM01E (3.5s)
+✔ [8934/8936] Built BSDLeanCM.CM01F (3.3s)
+✔ [8935/8936] Built BSDLeanCM (2.7s)
+Build completed successfully (8936 jobs).
+lake build  31.19s user 25.33s system 129% cpu 43.619 total
