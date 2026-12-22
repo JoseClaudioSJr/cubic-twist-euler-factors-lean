@@ -1,0 +1,10 @@
+Compilação individual (lake env lean), Tue Dec 22 18:59:44 UTC 2026
+== BSDLeanCM/CM01D.lean
+exit=0
+== BSDLeanCM/AxiomsCM01D.lean
+exit=0
+== BSDLeanCM/SanityCM01D.lean
+exit=0
+
+== lake build (raiz + Sanity + Axioms)
+Build completed successfully (8936 jobs).

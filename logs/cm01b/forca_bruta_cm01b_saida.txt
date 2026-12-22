@@ -1,0 +1,2 @@
+p ≡ 1 (mod 3), p < 400, 1 ≤ N ≤ 12, χ e χ²: 886 casos, 0 falhas, maior desvio 2.40e-11
+exemplo p = 7, N = 1: a_7 = -1

@@ -1,0 +1,2 @@
+(1) Hasse: casos=908 falhas=0
+(2) v_p(Δ): casos=5626 falhas=0

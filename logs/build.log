@@ -1,0 +1,40 @@
+Tue Dec 22 16:48:26 UTC 2026
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+== lake env lean BSDLeanCM/CM01A.lean
+real 27.06
+user 2.38
+sys 4.93
+exit=0
+== lake env lean BSDLeanCM/EulerBridge.lean
+real 30.48
+user 3.65
+sys 5.46
+exit=0
+== lake env lean BSDLeanCM/Axioms.lean
+'BSDLeanCM.CM01A.cubeInvExp_spec' depends on axioms: [propext, Quot.sound]
+'BSDLeanCM.CM01A.cubeInv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.CM01A.cubeInv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.CM01A.cube_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.CM01A.affineEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.CM01A.affine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.CM01A.countModel_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.CM01A.localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.CM01A.curve_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.CM01A.curve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.CM01A.officialEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.CM01A.official_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.CM01A.official_localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.EulerBridge.card_point_variableChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.EulerBridge.minimal_good_and_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.EulerBridge.curveQ_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.EulerBridge.localPolynomial_curveQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 26.54
+user 2.05
+sys 4.91
+exit=0
+== lake env lean BSDLeanCM/Sanity.lean
+real 27.16
+user 2.08
+sys 4.82
+exit=0

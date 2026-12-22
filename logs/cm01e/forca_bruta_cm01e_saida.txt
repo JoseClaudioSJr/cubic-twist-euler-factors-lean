@@ -1,0 +1,1 @@
+casos=1000 falhas=0

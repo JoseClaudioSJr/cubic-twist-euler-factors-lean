@@ -1,0 +1,4 @@
+leanchecker do toolchain (Lean 4.34.1), modo padrão (sem --fresh); importados confiados. Tue Dec 22 19:33:54 UTC 2026. exit 0 = aceito.
+leanchecker BSDLeanCM.CM01F exit 0 6s 
+leanchecker BSDLeanCM.SanityCM01F exit 0 5s 
+leanchecker BSDLeanCM.AxiomsCM01F exit 0 6s 

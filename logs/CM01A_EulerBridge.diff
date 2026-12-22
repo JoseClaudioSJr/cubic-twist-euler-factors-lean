@@ -1,0 +1,2269 @@
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..c2af55b
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,2 @@
++.lake/
++*.zip
+diff --git a/BSDLeanCM.lean b/BSDLeanCM.lean
+new file mode 100644
+index 0000000..e1ac9ef
+--- /dev/null
++++ b/BSDLeanCM.lean
+@@ -0,0 +1,2 @@
++import BSDLeanCM.CM01A
++import BSDLeanCM.EulerBridge
+diff --git a/BSDLeanCM/Axioms.lean b/BSDLeanCM/Axioms.lean
+new file mode 100644
+index 0000000..7929667
+--- /dev/null
++++ b/BSDLeanCM/Axioms.lean
+@@ -0,0 +1,22 @@
++import BSDLeanCM.CM01A
++import BSDLeanCM.EulerBridge
++
++open BSDLeanCM.CM01A BSDLeanCM.EulerBridge
++
++#print axioms cubeInvExp_spec
++#print axioms cubeInv_right
++#print axioms cubeInv_left
++#print axioms cube_bijective
++#print axioms affineEquiv
++#print axioms affine_card
++#print axioms countModel_card
++#print axioms localTrace_eq_zero
++#print axioms curve_Δ
++#print axioms curve_isElliptic
++#print axioms officialEquiv
++#print axioms official_card
++#print axioms official_localTrace_eq_zero
++#print axioms card_point_variableChange
++#print axioms minimal_good_and_card
++#print axioms curveQ_hasGoodReduction
++#print axioms localPolynomial_curveQ
+diff --git a/BSDLeanCM/CM01A.lean b/BSDLeanCM/CM01A.lean
+new file mode 100644
+index 0000000..1bbf0c4
+--- /dev/null
++++ b/BSDLeanCM/CM01A.lean
+@@ -0,0 +1,163 @@
++/-
++BSD-LEAN-CM · CM01A
++
++Para um primo `p ≡ 2 (mod 3)` e a curva `E_N : y² = x³ − 432 N²` sobre `ZMod p`:
++
++* `x ↦ x³` é bijetiva em `ZMod p` (inversa `x ↦ x ^ k`, `k = (2p − 1)/3`);
++* há exatamente `p` soluções afins;
++* com o ponto no infinito há `p + 1` pontos, no tipo oficial do Mathlib
++  `WeierstrassCurve.Affine.Point`, quando `p ∤ 6N`;
++* o traço local `a_p = p + 1 − #E_N(𝔽_p)` é zero.
++
++A contagem afim não depende de `p ∤ 6N`; essa hipótese só é usada para a
++não singularidade (`Δ = −2¹²·3⁹·N⁴ ≠ 0`), que é o que o Mathlib exige para
++identificar `Point` com `Option (soluções afins)`.
++
++Sem `sorry`, sem `admit`, sem axiomas próprios.
++-/
++import Mathlib
++
++namespace BSDLeanCM.CM01A
++
++open WeierstrassCurve
++
++variable {p : ℕ} [hp : Fact p.Prime]
++
++/-! ## 1. A raiz cúbica em `ZMod p` para `p ≡ 2 (mod 3)` -/
++
++/-- O expoente `k = (2p − 1)/3`. -/
++def cubeInvExp (p : ℕ) : ℕ := (2 * p - 1) / 3
++
++/-- `3k = 2(p − 1) + 1` quando `p ≡ 2 (mod 3)`. -/
++theorem cubeInvExp_spec {p : ℕ} (h3 : p % 3 = 2) :
++    3 * cubeInvExp p = 2 * (p - 1) + 1 := by
++  unfold cubeInvExp
++  omega
++
++/-- A inversa da aplicação cubo: `x ↦ x ^ k`. -/
++def cubeInv (p : ℕ) (x : ZMod p) : ZMod p := x ^ cubeInvExp p
++
++/-- Fermat na forma `x ^ (2(p−1)+1) = x`, válida também para `x = 0`. -/
++theorem pow_two_mul_pred_succ (x : ZMod p) : x ^ (2 * (p - 1) + 1) = x := by
++  have hp1 : 1 ≤ p := hp.out.one_lt.le
++  have h : 2 * (p - 1) + 1 = p + (p - 1) := by omega
++  rw [h, pow_add, ZMod.pow_card, ← pow_succ', Nat.sub_add_cancel hp1, ZMod.pow_card]
++
++/-- `x ^ (3k) = x` para todo `x : ZMod p`. -/
++theorem pow_three_mul_cubeInvExp (h3 : p % 3 = 2) (x : ZMod p) :
++    x ^ (3 * cubeInvExp p) = x := by
++  rw [cubeInvExp_spec h3, pow_two_mul_pred_succ]
++
++theorem cubeInv_right (h3 : p % 3 = 2) (x : ZMod p) : cubeInv p x ^ 3 = x := by
++  rw [cubeInv, ← pow_mul, mul_comm, pow_three_mul_cubeInvExp h3]
++
++theorem cubeInv_left (h3 : p % 3 = 2) (x : ZMod p) : cubeInv p (x ^ 3) = x := by
++  rw [cubeInv, ← pow_mul, pow_three_mul_cubeInvExp h3]
++
++/-- A aplicação cubo é bijetiva em `ZMod p` quando `p ≡ 2 (mod 3)`. -/
++theorem cube_bijective (h3 : p % 3 = 2) :
++    Function.Bijective (fun x : ZMod p => x ^ 3) :=
++  Function.bijective_iff_has_inverse.mpr
++    ⟨cubeInv p, cubeInv_left h3, cubeInv_right h3⟩
++
++/-! ## 2. Soluções afins de `y² = x³ − 432 N²` -/
++
++/-- A constante `432 N²` em `ZMod p`. -/
++def cN (p : ℕ) (N : ℤ) : ZMod p := 432 * (N : ZMod p) ^ 2
++
++/-- O modelo explícito das soluções afins de `y² = x³ − 432 N²`. -/
++def AffineSolutions (p : ℕ) (N : ℤ) : Type :=
++  {xy : ZMod p × ZMod p // xy.2 ^ 2 = xy.1 ^ 3 - cN p N}
++
++/-- Equivalência entre as soluções afins e `ZMod p`: `(x, y) ↦ y`,
++com inversa `y ↦ ((y² + 432N²)^k, y)`. -/
++def affineEquiv (h3 : p % 3 = 2) (N : ℤ) : AffineSolutions p N ≃ ZMod p where
++  toFun s := s.1.2
++  invFun y := ⟨(cubeInv p (y ^ 2 + cN p N), y), by
++    simp only [cubeInv_right h3, add_sub_cancel_right]⟩
++  left_inv := by
++    rintro ⟨⟨x, y⟩, h⟩
++    simp only at h
++    apply Subtype.ext
++    simp only [h, sub_add_cancel, cubeInv_left h3]
++  right_inv _ := rfl
++
++instance (N : ℤ) : Finite (AffineSolutions p N) :=
++  Subtype.finite
++
++/-- Existem exatamente `p` soluções afins (sem precisar de `p ∤ 6N`). -/
++theorem affine_card (h3 : p % 3 = 2) (N : ℤ) : Nat.card (AffineSolutions p N) = p := by
++  rw [Nat.card_congr (affineEquiv h3 N), Nat.card_eq_fintype_card, ZMod.card]
++
++/-- O modelo de contagem: `none` é o ponto no infinito. -/
++abbrev CountModel (p : ℕ) (N : ℤ) : Type := Option (AffineSolutions p N)
++
++theorem countModel_card (h3 : p % 3 = 2) (N : ℤ) : Nat.card (CountModel p N) = p + 1 := by
++  rw [Finite.card_option, affine_card h3]
++
++/-- O traço local do modelo. -/
++noncomputable def localTrace (p : ℕ) (N : ℤ) : ℤ := (p : ℤ) + 1 - Nat.card (CountModel p N)
++
++theorem localTrace_eq_zero (h3 : p % 3 = 2) (N : ℤ) : localTrace p N = 0 := by
++  rw [localTrace, countModel_card h3]
++  push_cast
++  ring
++
++/-! ## 3. A curva de Weierstrass oficial do Mathlib -/
++
++/-- `E_N : y² = x³ − 432 N²` como `WeierstrassCurve (ZMod p)`. -/
++def curve (p : ℕ) (N : ℤ) : WeierstrassCurve (ZMod p) :=
++  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -cN p N }
++
++/-- Discriminante: `Δ = −2¹²·3⁹·N⁴`. -/
++theorem curve_Δ (N : ℤ) : (curve p N).Δ = -(2 ^ 12 * 3 ^ 9 * (N : ZMod p) ^ 4) := by
++  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
++    WeierstrassCurve.b₆, WeierstrassCurve.b₈, curve, cN]
++  ring
++
++/-- Não singularidade quando `p ∤ 6N`. -/
++theorem curve_Δ_ne_zero {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) : (curve p N).Δ ≠ 0 := by
++  have h6 : (6 : ZMod p) * (N : ZMod p) ≠ 0 := by
++    intro h
++    apply hN
++    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
++    push_cast
++    exact h
++  have h6' : (6 : ZMod p) = 2 * 3 := by norm_num
++  rw [h6'] at h6
++  have h2 : (2 : ZMod p) ≠ 0 := fun h => h6 (by rw [h]; ring)
++  have h3 : (3 : ZMod p) ≠ 0 := fun h => h6 (by rw [h]; ring)
++  have hN' : (N : ZMod p) ≠ 0 := fun h => h6 (by rw [h]; ring)
++  rw [curve_Δ, neg_ne_zero]
++  exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ h2) (pow_ne_zero _ h3)) (pow_ne_zero _ hN')
++
++theorem curve_isElliptic {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) : (curve p N).IsElliptic :=
++  (curve p N).isElliptic_iff.mpr (isUnit_iff_ne_zero.mpr (curve_Δ_ne_zero hN))
++
++/-- A equação oficial de Mathlib coincide com `y² = x³ − 432 N²`. -/
++theorem curve_equation_iff (N : ℤ) (x y : ZMod p) :
++    (curve p N).toAffine.Equation x y ↔ y ^ 2 = x ^ 3 - cN p N := by
++  rw [Affine.equation_iff]
++  simp only [curve, zero_mul, add_zero, sub_eq_add_neg]
++
++/-- Equivalência entre o tipo oficial de pontos `(curve p N).toAffine.Point`
++e o modelo `Option AffineSolutions` (com `none` = ponto no infinito). -/
++noncomputable def officialEquiv {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) :
++    (curve p N).toAffine.Point ≃ CountModel p N :=
++  haveI := curve_isElliptic hN
++  (Affine.pointEquiv (curve p N).toAffine).trans
++    (Equiv.optionCongr (Equiv.subtypeEquivRight fun xy => curve_equation_iff N xy.1 xy.2))
++
++/-- `#E_N(𝔽_p) = p + 1` no tipo oficial do Mathlib. -/
++theorem official_card (h3 : p % 3 = 2) {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) :
++    Nat.card (curve p N).toAffine.Point = p + 1 := by
++  rw [Nat.card_congr (officialEquiv hN), countModel_card h3]
++
++/-- `a_p = p + 1 − #E_N(𝔽_p) = 0` no tipo oficial do Mathlib. -/
++theorem official_localTrace_eq_zero (h3 : p % 3 = 2) {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) :
++    (p : ℤ) + 1 - Nat.card (curve p N).toAffine.Point = 0 := by
++  rw [official_card h3 hN]
++  push_cast
++  ring
++
++end BSDLeanCM.CM01A
+diff --git a/BSDLeanCM/EulerBridge.lean b/BSDLeanCM/EulerBridge.lean
+new file mode 100644
+index 0000000..1f4658b
+--- /dev/null
++++ b/BSDLeanCM/EulerBridge.lean
+@@ -0,0 +1,317 @@
++/-
++BSD-LEAN-CM · EulerBridge (para CM01A)
++
++Liga a contagem de CM01A ao polinômio local oficial do Mathlib,
++`WeierstrassCurve.localPolynomial`, para `E_N : y² = x³ − 432 N²` sobre `ℚ_[p]`
++com anel de valorização `ℤ_[p]`:
++
++  `(curveQ p N).localPolynomial ℤ_[p] = 1 + p T²`  para `p ≡ 2 (mod 3)`, `p ∤ 6N`.
++
++O `localPolynomial` usa o modelo minimal `W.minimal R`, que o Mathlib escolhe
++com `Classical.choose`. Por isso provamos, em geral (seção 2), que se `W` já é
++minimal com boa redução, o modelo escolhido também tem boa redução e a mesma
++contagem de pontos na fibra especial.
++
++Sem `sorry`, sem `admit`, sem axiomas próprios.
++-/
++import Mathlib
++import BSDLeanCM.CM01A
++
++namespace BSDLeanCM.EulerBridge
++
++open WeierstrassCurve Polynomial IsLocalRing
++open BSDLeanCM.CM01A
++
++/-! ## 1. Invariância da contagem de pontos -/
++
++section Generic
++
++variable {F F' : Type*} [Field F] [Field F']
++
++/-- A contagem de pontos é preservada por isomorfismo de corpos. -/
++theorem card_point_map (e : F ≃+* F') (W : WeierstrassCurve F) [W.IsElliptic] :
++    Nat.card (W.map (e : F →+* F')).toAffine.Point = Nat.card W.toAffine.Point := by
++  rw [Nat.card_congr (Affine.pointEquiv (W.map (e : F →+* F')).toAffine),
++    Nat.card_congr (Affine.pointEquiv W.toAffine)]
++  symm
++  apply Nat.card_congr
++  refine Equiv.optionCongr (Equiv.subtypeEquiv (e.toEquiv.prodCongr e.toEquiv) ?_)
++  intro xy
++  exact (Affine.map_equation W.toAffine e.injective xy.1 xy.2).symm
++
++/-- Transformação da equação por uma mudança de variáveis
++`x = u²x' + r`, `y = u³y' + u²s x' + t`. -/
++theorem equation_variableChange (W : WeierstrassCurve F) (C : VariableChange F) (x y : F) :
++    W.toAffine.Equation (C.u ^ 2 * x + C.r) (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t) ↔
++      (C • W).toAffine.Equation x y := by
++  have hU : (C.u : F) ≠ 0 := C.u.ne_zero
++  have hinv : ((C.u⁻¹ : Fˣ) : F) = (C.u : F)⁻¹ := Units.val_inv_eq_inv_val C.u
++  rw [Affine.equation_iff', Affine.equation_iff']
++  have key :
++      (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t) ^ 2
++        + W.a₁ * (C.u ^ 2 * x + C.r) * (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t)
++        + W.a₃ * (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t)
++        - ((C.u ^ 2 * x + C.r) ^ 3 + W.a₂ * (C.u ^ 2 * x + C.r) ^ 2
++          + W.a₄ * (C.u ^ 2 * x + C.r) + W.a₆)
++      = (C.u : F) ^ 6 * (y ^ 2 + (C • W).a₁ * x * y + (C • W).a₃ * y
++          - (x ^ 3 + (C • W).a₂ * x ^ 2 + (C • W).a₄ * x + (C • W).a₆)) := by
++    simp only [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
++      variableChange_a₆, hinv]
++    field_simp
++    ring
++  rw [key]
++  exact ⟨fun h => (mul_eq_zero.mp h).resolve_left (pow_ne_zero _ hU),
++    fun h => by rw [h, mul_zero]⟩
++
++/-- A contagem de pontos é preservada por mudança de variáveis. -/
++theorem card_point_variableChange (W : WeierstrassCurve F) [W.IsElliptic]
++    (C : VariableChange F) :
++    Nat.card (C • W).toAffine.Point = Nat.card W.toAffine.Point := by
++  rw [Nat.card_congr (Affine.pointEquiv (C • W).toAffine),
++    Nat.card_congr (Affine.pointEquiv W.toAffine)]
++  have hU : (C.u : F) ≠ 0 := C.u.ne_zero
++  let f : F × F ≃ F × F :=
++    { toFun := fun xy => (C.u ^ 2 * xy.1 + C.r, C.u ^ 3 * xy.2 + C.u ^ 2 * C.s * xy.1 + C.t)
++      invFun := fun xy => ((xy.1 - C.r) / C.u ^ 2,
++        (xy.2 - C.s * (xy.1 - C.r) - C.t) / C.u ^ 3)
++      left_inv := by
++        rintro ⟨x, y⟩
++        simp only [Prod.mk.injEq]
++        constructor <;> field_simp <;> ring
++      right_inv := by
++        rintro ⟨x, y⟩
++        simp only [Prod.mk.injEq]
++        constructor <;> field_simp <;> ring }
++  apply Nat.card_congr
++  refine Equiv.optionCongr (Equiv.subtypeEquiv f ?_)
++  intro xy
++  exact (equation_variableChange W C xy.1 xy.2).symm
++
++end Generic
++
++/-! ## 2. O modelo minimal escolhido pelo Mathlib -/
++
++section Minimal
++
++variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
++  {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
++
++open IsDiscreteValuationRing IsDedekindDomain.HeightOneSpectrum
++
++/-- Um elemento de `R` fora do ideal maximal tem valuação `1` em `K`. -/
++theorem valuation_algebraMap_eq_one {r : R} (hr : r ∉ IsLocalRing.maximalIdeal R) :
++    valuation K (IsDiscreteValuationRing.maximalIdeal R) (algebraMap R K r) = 1 := by
++  refine le_antisymm (valuation_le_one _ r) ?_
++  refine not_lt.mp fun h => hr ?_
++  exact (valuation_lt_one_iff_mem _ r).mp h
++
++/-- Se o discriminante de `W` (integral) tem valuação `1`, `W` é minimal. -/
++theorem isMinimal_of_valuation_Δ_eq_one (W : WeierstrassCurve K) [hW : IsIntegral R W]
++    (hΔ : valuation K (IsDiscreteValuationRing.maximalIdeal R) W.Δ = 1) :
++    IsMinimal R W := by
++  refine ⟨⟨by simpa using hW, fun j _ _ => ?_⟩⟩
++  have h1 : valuation_Δ_aux R ((1 : VariableChange K) • W) = ⟨1, le_rfl⟩ := by
++    apply Subtype.ext
++    simp only [one_smul, valuation_Δ_aux_eq_of_isIntegral, hΔ]
++  show valuation_Δ_aux R (j • W) ≤ valuation_Δ_aux R ((1 : VariableChange K) • W)
++  rw [h1]
++  exact Subtype.coe_le_coe.mp (valuation_Δ_aux R (j • W)).2
++
++/-- `Δ` de um modelo minimal com boa redução vem de uma unidade de `R`. -/
++theorem isUnit_integralModel_Δ (W : WeierstrassCurve K) [HasGoodReduction R W] :
++    IsUnit (integralModel R W).Δ := by
++  rw [← IsLocalRing.notMem_maximalIdeal]
++  intro hmem
++  have h := (HasGoodReduction.goodReduction (R := R) (W := W))
++  rw [← integralModel_Δ_eq R W] at h
++  have := (valuation_lt_one_iff_mem (K := K) (IsDiscreteValuationRing.maximalIdeal R) _).mpr hmem
++  rw [h] at this
++  exact lt_irrefl _ this
++
++/-- Um elemento de `K` com `x ^ 12 = algebraMap a`, `a` unidade, vem de uma unidade de `R`. -/
++theorem exists_unit_of_pow_twelve {x : K} {a : Rˣ} (hx : x ^ 12 = algebraMap R K a) :
++    ∃ v : Rˣ, algebraMap R K v = x := by
++  have hint : ∀ (z : K) (b : R), z ^ 12 = algebraMap R K b → ∃ r : R, algebraMap R K r = z := by
++    intro z b hz
++    refine IsIntegrallyClosed.isIntegral_iff.mp
++      ⟨X ^ 12 - Polynomial.C b, monic_X_pow_sub_C b (by norm_num), ?_⟩
++    simp [eval₂_sub, eval₂_X_pow, eval₂_C, hz]
++  have hx0 : x ≠ 0 := by
++    intro h
++    rw [h, zero_pow (by norm_num)] at hx
++    exact (a.isUnit.map (algebraMap R K)).ne_zero hx.symm
++  obtain ⟨r, hr⟩ := hint x a hx
++  obtain ⟨r', hr'⟩ := hint x⁻¹ (a⁻¹ : Rˣ) (by
++    rw [inv_pow, hx, map_units_inv])
++  have inj := IsFractionRing.injective R K
++  have h1 : r * r' = 1 := inj (by rw [map_mul, hr, hr', mul_inv_cancel₀ hx0, map_one])
++  exact ⟨⟨r, r', h1, by rw [mul_comm]; exact h1⟩, hr⟩
++
++/-- Se `W` é minimal com boa redução, o modelo minimal escolhido `W.minimal R`
++também tem boa redução, e as fibras especiais têm o mesmo número de pontos. -/
++theorem minimal_good_and_card (W : WeierstrassCurve K) [hgood : HasGoodReduction R W] :
++    ∃ hg : HasGoodReduction R (W.minimal R),
++      haveI := hg
++      haveI : ((W.minimal R).reduction R).IsElliptic :=
++        (hasGoodReduction_iff_isElliptic_reduction _).mp hg
++      Nat.card ((W.minimal R).reduction R).toAffine.Point =
++        Nat.card (W.reduction R).toAffine.Point := by
++  -- notações
++  set C₀ : VariableChange K := (W.exists_isMinimal R).choose with hC₀
++  have hW' : W.minimal R = C₀ • W := rfl
++  have : IsMinimal R (W.minimal R) := inferInstance
++  have hvalW : valuation K (IsDiscreteValuationRing.maximalIdeal R) W.Δ = 1 :=
++    hgood.goodReduction
++  -- (1) boa redução do modelo escolhido
++  have hval' : valuation K (IsDiscreteValuationRing.maximalIdeal R) (W.minimal R).Δ = 1 := by
++    have hmax := (IsMinimal.val_Δ_maximal (R := R) (W := W.minimal R))
++    have hj : C₀⁻¹ • W.minimal R = W := by rw [hW', inv_smul_smul]
++    have hPj : IsIntegral R (C₀⁻¹ • W.minimal R) := by rw [hj]; infer_instance
++    have hle : valuation_Δ_aux R ((1 : VariableChange K) • W.minimal R) ≤
++        valuation_Δ_aux R (C₀⁻¹ • W.minimal R) := by
++      have : valuation_Δ_aux R (C₀⁻¹ • W.minimal R) = ⟨1, le_rfl⟩ :=
++        Subtype.ext (by simp only [hj, valuation_Δ_aux_eq_of_isIntegral, hvalW])
++      rw [this]
++      exact Subtype.coe_le_coe.mp (valuation_Δ_aux R _).2
++    have hge := hmax.2 hPj hle
++    have h1 : (1 : WithZero (Multiplicative ℤ)) ≤
++        valuation K (IsDiscreteValuationRing.maximalIdeal R) (W.minimal R).Δ := by
++      have := (Subtype.coe_le_coe.mpr hge)
++      simp only [hj, valuation_Δ_aux_eq_of_isIntegral, hvalW, one_smul] at this
++      exact this
++    exact le_antisymm (by
++      rw [← integralModel_Δ_eq R (W.minimal R)]
++      exact valuation_le_one _ _) h1
++  have hg : HasGoodReduction R (W.minimal R) := ⟨hval'⟩
++  refine ⟨hg, ?_⟩
++  -- (2) `u` é unidade de `R`
++  have hδ := isUnit_integralModel_Δ (R := R) W
++  have hδ' := isUnit_integralModel_Δ (R := R) (W.minimal R)
++  obtain ⟨v, hv⟩ : ∃ v : Rˣ, algebraMap R K v = C₀.u := by
++    refine exists_unit_of_pow_twelve (a := hδ.unit * hδ'.unit⁻¹) ?_
++    have hΔ : (W.minimal R).Δ = ((C₀.u⁻¹ : Kˣ) : K) ^ 12 * W.Δ := by
++      rw [hW', variableChange_Δ]
++    have hne : (W.minimal R).Δ ≠ 0 := by
++      rw [← integralModel_Δ_eq R (W.minimal R)]
++      exact (hδ'.map (algebraMap R K)).ne_zero
++    rw [Units.val_mul, map_mul, map_units_inv, IsUnit.unit_spec, IsUnit.unit_spec,
++      integralModel_Δ_eq, integralModel_Δ_eq, hΔ, Units.val_inv_eq_inv_val]
++    have hu : (C₀.u : K) ≠ 0 := C₀.u.ne_zero
++    have hWΔ : W.Δ ≠ 0 := by
++      rw [← integralModel_Δ_eq R W]
++      exact (hδ.map (algebraMap R K)).ne_zero
++    field_simp
++  -- (3) a mudança de variáveis desce a `R`
++  obtain ⟨CR, hCR⟩ := variableChange_integral_of_u_integral (R := R) (W := W)
++    (W' := W.minimal R) (CK := C₀) hW'.symm hv
++  -- (4) modelos integrais
++  have hint : integralModel R (W.minimal R) = CR • integralModel R W := by
++    apply WeierstrassCurve.map_injective (IsFractionRing.injective R K)
++    dsimp only
++    have e1 := baseChange_integralModel_eq R (W.minimal R)
++    have e2 := baseChange_integralModel_eq R W
++    simp only [baseChange] at e1 e2
++    rw [e1, ← map_variableChange, e2, hW']
++    rw [← hCR]
++    rfl
++  -- (5) reduções
++  have hred : (W.minimal R).reduction R = (CR.map (residue R)) • (W.reduction R) := by
++    simp only [reduction, hint, map_variableChange]
++  have : (W.reduction R).IsElliptic := (hasGoodReduction_iff_isElliptic_reduction _).mp hgood
++  simp only [hred]
++  exact card_point_variableChange (W.reduction R) (CR.map (residue R))
++
++end Minimal
++
++/-! ## 3. A curva `E_N` sobre `ℚ_[p]` e o polinômio local oficial -/
++
++section Padic
++
++variable (p : ℕ) [hp : Fact p.Prime]
++
++/-- `E_N` sobre `ℤ_[p]`. -/
++noncomputable def curveZ (N : ℤ) : WeierstrassCurve ℤ_[p] :=
++  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -(432 * (N : ℤ_[p]) ^ 2) }
++
++/-- `E_N` sobre `ℚ_[p]`. -/
++noncomputable def curveQ (N : ℤ) : WeierstrassCurve ℚ_[p] :=
++  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -(432 * (N : ℚ_[p]) ^ 2) }
++
++theorem curveQ_eq_baseChange (N : ℤ) : curveQ p N = (curveZ p N).baseChange ℚ_[p] := by
++  ext <;> simp [curveQ, curveZ, baseChange]
++  left
++  norm_cast
++
++instance (N : ℤ) : IsIntegral ℤ_[p] (curveQ p N) :=
++  ⟨⟨curveZ p N, curveQ_eq_baseChange p N⟩⟩
++
++theorem integralModel_curveQ (N : ℤ) : integralModel ℤ_[p] (curveQ p N) = curveZ p N := by
++  apply WeierstrassCurve.map_injective (IsFractionRing.injective ℤ_[p] ℚ_[p])
++  dsimp only
++  have := baseChange_integralModel_eq ℤ_[p] (curveQ p N)
++  simp only [baseChange] at this
++  rw [this, curveQ_eq_baseChange]
++  rfl
++
++/-- O mapa `ℤ_[p] → ZMod p` através do corpo residual. -/
++noncomputable def resZ : ℤ_[p] →+* ZMod p :=
++  (PadicInt.residueField : ResidueField ℤ_[p] ≃+* ZMod p).toRingHom.comp (residue ℤ_[p])
++
++theorem curveZ_map_resZ (N : ℤ) : (curveZ p N).map (resZ p) = curve p N := by
++  ext <;> simp [curveZ, curve, cN, map_neg, map_mul, map_pow, map_intCast, map_ofNat]
++
++theorem curveZ_Δ_notMem (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
++    (curveZ p N).Δ ∉ IsLocalRing.maximalIdeal ℤ_[p] := by
++  intro hmem
++  have h0 : residue ℤ_[p] (curveZ p N).Δ = 0 := (residue_eq_zero_iff _).mpr hmem
++  apply curve_Δ_ne_zero (p := p) hN
++  rw [← curveZ_map_resZ, map_Δ]
++  simp [resZ, h0]
++
++theorem curveQ_valuation_Δ (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
++    IsDedekindDomain.HeightOneSpectrum.valuation ℚ_[p]
++      (IsDiscreteValuationRing.maximalIdeal ℤ_[p]) (curveQ p N).Δ = 1 := by
++  rw [← integralModel_Δ_eq ℤ_[p] (curveQ p N), integralModel_curveQ]
++  exact valuation_algebraMap_eq_one (curveZ_Δ_notMem p N hN)
++
++theorem curveQ_hasGoodReduction (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
++    HasGoodReduction ℤ_[p] (curveQ p N) :=
++  haveI := isMinimal_of_valuation_Δ_eq_one (R := ℤ_[p]) (curveQ p N) (curveQ_valuation_Δ p N hN)
++  ⟨curveQ_valuation_Δ p N hN⟩
++
++theorem card_residueField : Nat.card (ResidueField ℤ_[p]) = p := by
++  rw [Nat.card_congr (PadicInt.residueField : ResidueField ℤ_[p] ≃+* ZMod p).toEquiv,
++    Nat.card_eq_fintype_card, ZMod.card]
++
++/-- Na redução do próprio `curveQ`, há `p + 1` pontos. -/
++theorem card_reduction_curveQ (h3 : p % 3 = 2) (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
++    haveI := curveQ_hasGoodReduction p N hN
++    haveI : ((curveQ p N).reduction ℤ_[p]).IsElliptic :=
++      (hasGoodReduction_iff_isElliptic_reduction _).mp (curveQ_hasGoodReduction p N hN)
++    Nat.card ((curveQ p N).reduction ℤ_[p]).toAffine.Point = p + 1 := by
++  have := curveQ_hasGoodReduction p N hN
++  have hE : ((curveQ p N).reduction ℤ_[p]).IsElliptic :=
++    (hasGoodReduction_iff_isElliptic_reduction _).mp (curveQ_hasGoodReduction p N hN)
++  have hmap : ((curveQ p N).reduction ℤ_[p]).map
++      ((PadicInt.residueField : ResidueField ℤ_[p] ≃+* ZMod p) : ResidueField ℤ_[p] →+* ZMod p)
++      = curve p N := by
++    rw [reduction, integralModel_curveQ, WeierstrassCurve.map_map, ← curveZ_map_resZ]
++    rfl
++  rw [← card_point_map PadicInt.residueField, hmap]
++  exact official_card h3 hN
++
++/-- **EulerBridge.** O polinômio local oficial do Mathlib para `E_N` em `p`
++é `1 + p T²` quando `p ≡ 2 (mod 3)` e `p ∤ 6N`. -/
++theorem localPolynomial_curveQ (h3 : p % 3 = 2) (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
++    (curveQ p N).localPolynomial ℤ_[p] = 1 + Polynomial.C (p : ℤ) * X ^ 2 := by
++  have := curveQ_hasGoodReduction p N hN
++  obtain ⟨hg, hcard⟩ := minimal_good_and_card (R := ℤ_[p]) (curveQ p N)
++  have hc := card_reduction_curveQ p h3 N hN
++  unfold localPolynomial
++  rw [ite_eq_left_of_eq_true _ _ (eq_true hg), card_residueField, hcard, hc]
++  push_cast
++  simp
++
++end Padic
++
++end BSDLeanCM.EulerBridge
+diff --git a/BSDLeanCM/Sanity.lean b/BSDLeanCM/Sanity.lean
+new file mode 100644
+index 0000000..6f86aea
+--- /dev/null
++++ b/BSDLeanCM/Sanity.lean
+@@ -0,0 +1,12 @@
++import BSDLeanCM.EulerBridge
++
++open BSDLeanCM.CM01A BSDLeanCM.EulerBridge Polynomial
++
++/-! Teste de não vacuidade: p = 5 (≡ 2 mod 3), N = 1 (5 ∤ 6). -/
++instance : Fact (Nat.Prime 5) := ⟨by norm_num⟩
++
++example : Nat.card (curve 5 1).toAffine.Point = 6 :=
++  official_card (p := 5) (by norm_num) (N := 1) (by decide)
++
++example : (curveQ 5 1).localPolynomial ℤ_[5] = 1 + C (5 : ℤ) * X ^ 2 := by
++  simpa using localPolynomial_curveQ 5 (by norm_num) 1 (by decide)
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..5113917
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,19 @@
++# BSD-LEAN-CM
++
++Formalização em Lean 4 de contagens de pontos para as curvas CM
++`E_N : y² = x³ − 432 N²` (multiplicação complexa por inteiros de Eisenstein).
++
++* Lean `v4.34.1`; Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`
++* `BSDLeanCM/CM01A.lean`: `p ≡ 2 (mod 3)` ⇒ cubo bijetivo, `p` soluções afins,
++  `#E_N(𝔽_p) = p + 1` no tipo oficial `WeierstrassCurve.Affine.Point`, `a_p = 0`.
++* `BSDLeanCM/EulerBridge.lean`: `(curveQ p N).localPolynomial ℤ_[p] = 1 + p T²`.
++* `BSDLeanCM/Axioms.lean`: `#print axioms`; `BSDLeanCM/Sanity.lean`: caso p = 5, N = 1.
++
++Reproduzir:
++
++    lake exe cache get
++    lake build
++    lake env lean BSDLeanCM/Axioms.lean
++    lake env lean BSDLeanCM/Sanity.lean
++
++Nenhuma afirmação sobre BSD é feita; CM01A é um lema incondicional.
+diff --git a/lake-manifest.json b/lake-manifest.json
+new file mode 100644
+index 0000000..b7bfec7
+--- /dev/null
++++ b/lake-manifest.json
+@@ -0,0 +1,96 @@
++{"version": "1.2.0",
++ "packagesDir": ".lake/packages",
++ "packages":
++ [{"url": "https://github.com/leanprover-community/mathlib4",
++   "type": "git",
++   "subDir": null,
++   "scope": "",
++   "rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
++   "name": "mathlib",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
++   "inherited": false,
++   "configFile": "lakefile.lean"},
++  {"url": "https://github.com/leanprover-community/plausible",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "118aa17ee84656b8bd727fef7c458ee8c833385c",
++   "name": "plausible",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/LeanSearchClient",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "ddf04cf3949fa556442341e87d47f9f6e6074707",
++   "name": "LeanSearchClient",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/import-graph",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "e928b72544873815af278d38681b31c0293588e3",
++   "name": "importGraph",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/ProofWidgets4",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
++   "name": "proofwidgets",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.lean"},
++  {"url": "https://github.com/leanprover-community/aesop",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "355695d523e41d0554926416cba2a2b3544fbbc9",
++   "name": "aesop",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "master",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/quote4",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
++   "name": "Qq",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "master",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/batteries",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
++   "name": "batteries",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover/lean4-cli",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover",
++   "rev": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
++   "name": "Cli",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "v4.34.0",
++   "inherited": true,
++   "configFile": "lakefile.toml"}],
++ "name": "BSDLeanCM",
++ "lakeDir": ".lake",
++ "fixedToolchain": false}
+diff --git a/lakefile.toml b/lakefile.toml
+new file mode 100644
+index 0000000..6272588
+--- /dev/null
++++ b/lakefile.toml
+@@ -0,0 +1,13 @@
++name = "BSDLeanCM"
++defaultTargets = ["BSDLeanCM"]
++
++[leanOptions]
++autoImplicit = false
++
++[[require]]
++name = "mathlib"
++git = "https://github.com/leanprover-community/mathlib4"
++rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
++
++[[lean_lib]]
++name = "BSDLeanCM"
+diff --git a/lean-toolchain b/lean-toolchain
+new file mode 100644
+index 0000000..ba8ebf2
+--- /dev/null
++++ b/lean-toolchain
+@@ -0,0 +1 @@
++leanprover/lean4:v4.34.1
+diff --git a/logs/CM01A_EulerBridge.diff b/logs/CM01A_EulerBridge.diff
+new file mode 100644
+index 0000000..f87c082
+--- /dev/null
++++ b/logs/CM01A_EulerBridge.diff
+@@ -0,0 +1,1487 @@
++diff --git a/.gitignore b/.gitignore
++new file mode 100644
++index 0000000..c2af55b
++--- /dev/null
+++++ b/.gitignore
++@@ -0,0 +1,2 @@
+++.lake/
+++*.zip
++diff --git a/BSDLeanCM.lean b/BSDLeanCM.lean
++new file mode 100644
++index 0000000..e1ac9ef
++--- /dev/null
+++++ b/BSDLeanCM.lean
++@@ -0,0 +1,2 @@
+++import BSDLeanCM.CM01A
+++import BSDLeanCM.EulerBridge
++diff --git a/BSDLeanCM/Axioms.lean b/BSDLeanCM/Axioms.lean
++new file mode 100644
++index 0000000..7929667
++--- /dev/null
+++++ b/BSDLeanCM/Axioms.lean
++@@ -0,0 +1,22 @@
+++import BSDLeanCM.CM01A
+++import BSDLeanCM.EulerBridge
+++
+++open BSDLeanCM.CM01A BSDLeanCM.EulerBridge
+++
+++#print axioms cubeInvExp_spec
+++#print axioms cubeInv_right
+++#print axioms cubeInv_left
+++#print axioms cube_bijective
+++#print axioms affineEquiv
+++#print axioms affine_card
+++#print axioms countModel_card
+++#print axioms localTrace_eq_zero
+++#print axioms curve_Δ
+++#print axioms curve_isElliptic
+++#print axioms officialEquiv
+++#print axioms official_card
+++#print axioms official_localTrace_eq_zero
+++#print axioms card_point_variableChange
+++#print axioms minimal_good_and_card
+++#print axioms curveQ_hasGoodReduction
+++#print axioms localPolynomial_curveQ
++diff --git a/BSDLeanCM/CM01A.lean b/BSDLeanCM/CM01A.lean
++new file mode 100644
++index 0000000..1bbf0c4
++--- /dev/null
+++++ b/BSDLeanCM/CM01A.lean
++@@ -0,0 +1,163 @@
+++/-
+++BSD-LEAN-CM · CM01A
+++
+++Para um primo `p ≡ 2 (mod 3)` e a curva `E_N : y² = x³ − 432 N²` sobre `ZMod p`:
+++
+++* `x ↦ x³` é bijetiva em `ZMod p` (inversa `x ↦ x ^ k`, `k = (2p − 1)/3`);
+++* há exatamente `p` soluções afins;
+++* com o ponto no infinito há `p + 1` pontos, no tipo oficial do Mathlib
+++  `WeierstrassCurve.Affine.Point`, quando `p ∤ 6N`;
+++* o traço local `a_p = p + 1 − #E_N(𝔽_p)` é zero.
+++
+++A contagem afim não depende de `p ∤ 6N`; essa hipótese só é usada para a
+++não singularidade (`Δ = −2¹²·3⁹·N⁴ ≠ 0`), que é o que o Mathlib exige para
+++identificar `Point` com `Option (soluções afins)`.
+++
+++Sem `sorry`, sem `admit`, sem axiomas próprios.
+++-/
+++import Mathlib
+++
+++namespace BSDLeanCM.CM01A
+++
+++open WeierstrassCurve
+++
+++variable {p : ℕ} [hp : Fact p.Prime]
+++
+++/-! ## 1. A raiz cúbica em `ZMod p` para `p ≡ 2 (mod 3)` -/
+++
+++/-- O expoente `k = (2p − 1)/3`. -/
+++def cubeInvExp (p : ℕ) : ℕ := (2 * p - 1) / 3
+++
+++/-- `3k = 2(p − 1) + 1` quando `p ≡ 2 (mod 3)`. -/
+++theorem cubeInvExp_spec {p : ℕ} (h3 : p % 3 = 2) :
+++    3 * cubeInvExp p = 2 * (p - 1) + 1 := by
+++  unfold cubeInvExp
+++  omega
+++
+++/-- A inversa da aplicação cubo: `x ↦ x ^ k`. -/
+++def cubeInv (p : ℕ) (x : ZMod p) : ZMod p := x ^ cubeInvExp p
+++
+++/-- Fermat na forma `x ^ (2(p−1)+1) = x`, válida também para `x = 0`. -/
+++theorem pow_two_mul_pred_succ (x : ZMod p) : x ^ (2 * (p - 1) + 1) = x := by
+++  have hp1 : 1 ≤ p := hp.out.one_lt.le
+++  have h : 2 * (p - 1) + 1 = p + (p - 1) := by omega
+++  rw [h, pow_add, ZMod.pow_card, ← pow_succ', Nat.sub_add_cancel hp1, ZMod.pow_card]
+++
+++/-- `x ^ (3k) = x` para todo `x : ZMod p`. -/
+++theorem pow_three_mul_cubeInvExp (h3 : p % 3 = 2) (x : ZMod p) :
+++    x ^ (3 * cubeInvExp p) = x := by
+++  rw [cubeInvExp_spec h3, pow_two_mul_pred_succ]
+++
+++theorem cubeInv_right (h3 : p % 3 = 2) (x : ZMod p) : cubeInv p x ^ 3 = x := by
+++  rw [cubeInv, ← pow_mul, mul_comm, pow_three_mul_cubeInvExp h3]
+++
+++theorem cubeInv_left (h3 : p % 3 = 2) (x : ZMod p) : cubeInv p (x ^ 3) = x := by
+++  rw [cubeInv, ← pow_mul, pow_three_mul_cubeInvExp h3]
+++
+++/-- A aplicação cubo é bijetiva em `ZMod p` quando `p ≡ 2 (mod 3)`. -/
+++theorem cube_bijective (h3 : p % 3 = 2) :
+++    Function.Bijective (fun x : ZMod p => x ^ 3) :=
+++  Function.bijective_iff_has_inverse.mpr
+++    ⟨cubeInv p, cubeInv_left h3, cubeInv_right h3⟩
+++
+++/-! ## 2. Soluções afins de `y² = x³ − 432 N²` -/
+++
+++/-- A constante `432 N²` em `ZMod p`. -/
+++def cN (p : ℕ) (N : ℤ) : ZMod p := 432 * (N : ZMod p) ^ 2
+++
+++/-- O modelo explícito das soluções afins de `y² = x³ − 432 N²`. -/
+++def AffineSolutions (p : ℕ) (N : ℤ) : Type :=
+++  {xy : ZMod p × ZMod p // xy.2 ^ 2 = xy.1 ^ 3 - cN p N}
+++
+++/-- Equivalência entre as soluções afins e `ZMod p`: `(x, y) ↦ y`,
+++com inversa `y ↦ ((y² + 432N²)^k, y)`. -/
+++def affineEquiv (h3 : p % 3 = 2) (N : ℤ) : AffineSolutions p N ≃ ZMod p where
+++  toFun s := s.1.2
+++  invFun y := ⟨(cubeInv p (y ^ 2 + cN p N), y), by
+++    simp only [cubeInv_right h3, add_sub_cancel_right]⟩
+++  left_inv := by
+++    rintro ⟨⟨x, y⟩, h⟩
+++    simp only at h
+++    apply Subtype.ext
+++    simp only [h, sub_add_cancel, cubeInv_left h3]
+++  right_inv _ := rfl
+++
+++instance (N : ℤ) : Finite (AffineSolutions p N) :=
+++  Subtype.finite
+++
+++/-- Existem exatamente `p` soluções afins (sem precisar de `p ∤ 6N`). -/
+++theorem affine_card (h3 : p % 3 = 2) (N : ℤ) : Nat.card (AffineSolutions p N) = p := by
+++  rw [Nat.card_congr (affineEquiv h3 N), Nat.card_eq_fintype_card, ZMod.card]
+++
+++/-- O modelo de contagem: `none` é o ponto no infinito. -/
+++abbrev CountModel (p : ℕ) (N : ℤ) : Type := Option (AffineSolutions p N)
+++
+++theorem countModel_card (h3 : p % 3 = 2) (N : ℤ) : Nat.card (CountModel p N) = p + 1 := by
+++  rw [Finite.card_option, affine_card h3]
+++
+++/-- O traço local do modelo. -/
+++noncomputable def localTrace (p : ℕ) (N : ℤ) : ℤ := (p : ℤ) + 1 - Nat.card (CountModel p N)
+++
+++theorem localTrace_eq_zero (h3 : p % 3 = 2) (N : ℤ) : localTrace p N = 0 := by
+++  rw [localTrace, countModel_card h3]
+++  push_cast
+++  ring
+++
+++/-! ## 3. A curva de Weierstrass oficial do Mathlib -/
+++
+++/-- `E_N : y² = x³ − 432 N²` como `WeierstrassCurve (ZMod p)`. -/
+++def curve (p : ℕ) (N : ℤ) : WeierstrassCurve (ZMod p) :=
+++  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -cN p N }
+++
+++/-- Discriminante: `Δ = −2¹²·3⁹·N⁴`. -/
+++theorem curve_Δ (N : ℤ) : (curve p N).Δ = -(2 ^ 12 * 3 ^ 9 * (N : ZMod p) ^ 4) := by
+++  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
+++    WeierstrassCurve.b₆, WeierstrassCurve.b₈, curve, cN]
+++  ring
+++
+++/-- Não singularidade quando `p ∤ 6N`. -/
+++theorem curve_Δ_ne_zero {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) : (curve p N).Δ ≠ 0 := by
+++  have h6 : (6 : ZMod p) * (N : ZMod p) ≠ 0 := by
+++    intro h
+++    apply hN
+++    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+++    push_cast
+++    exact h
+++  have h6' : (6 : ZMod p) = 2 * 3 := by norm_num
+++  rw [h6'] at h6
+++  have h2 : (2 : ZMod p) ≠ 0 := fun h => h6 (by rw [h]; ring)
+++  have h3 : (3 : ZMod p) ≠ 0 := fun h => h6 (by rw [h]; ring)
+++  have hN' : (N : ZMod p) ≠ 0 := fun h => h6 (by rw [h]; ring)
+++  rw [curve_Δ, neg_ne_zero]
+++  exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ h2) (pow_ne_zero _ h3)) (pow_ne_zero _ hN')
+++
+++theorem curve_isElliptic {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) : (curve p N).IsElliptic :=
+++  (curve p N).isElliptic_iff.mpr (isUnit_iff_ne_zero.mpr (curve_Δ_ne_zero hN))
+++
+++/-- A equação oficial de Mathlib coincide com `y² = x³ − 432 N²`. -/
+++theorem curve_equation_iff (N : ℤ) (x y : ZMod p) :
+++    (curve p N).toAffine.Equation x y ↔ y ^ 2 = x ^ 3 - cN p N := by
+++  rw [Affine.equation_iff]
+++  simp only [curve, zero_mul, add_zero, sub_eq_add_neg]
+++
+++/-- Equivalência entre o tipo oficial de pontos `(curve p N).toAffine.Point`
+++e o modelo `Option AffineSolutions` (com `none` = ponto no infinito). -/
+++noncomputable def officialEquiv {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) :
+++    (curve p N).toAffine.Point ≃ CountModel p N :=
+++  haveI := curve_isElliptic hN
+++  (Affine.pointEquiv (curve p N).toAffine).trans
+++    (Equiv.optionCongr (Equiv.subtypeEquivRight fun xy => curve_equation_iff N xy.1 xy.2))
+++
+++/-- `#E_N(𝔽_p) = p + 1` no tipo oficial do Mathlib. -/
+++theorem official_card (h3 : p % 3 = 2) {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) :
+++    Nat.card (curve p N).toAffine.Point = p + 1 := by
+++  rw [Nat.card_congr (officialEquiv hN), countModel_card h3]
+++
+++/-- `a_p = p + 1 − #E_N(𝔽_p) = 0` no tipo oficial do Mathlib. -/
+++theorem official_localTrace_eq_zero (h3 : p % 3 = 2) {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) :
+++    (p : ℤ) + 1 - Nat.card (curve p N).toAffine.Point = 0 := by
+++  rw [official_card h3 hN]
+++  push_cast
+++  ring
+++
+++end BSDLeanCM.CM01A
++diff --git a/BSDLeanCM/EulerBridge.lean b/BSDLeanCM/EulerBridge.lean
++new file mode 100644
++index 0000000..1f4658b
++--- /dev/null
+++++ b/BSDLeanCM/EulerBridge.lean
++@@ -0,0 +1,317 @@
+++/-
+++BSD-LEAN-CM · EulerBridge (para CM01A)
+++
+++Liga a contagem de CM01A ao polinômio local oficial do Mathlib,
+++`WeierstrassCurve.localPolynomial`, para `E_N : y² = x³ − 432 N²` sobre `ℚ_[p]`
+++com anel de valorização `ℤ_[p]`:
+++
+++  `(curveQ p N).localPolynomial ℤ_[p] = 1 + p T²`  para `p ≡ 2 (mod 3)`, `p ∤ 6N`.
+++
+++O `localPolynomial` usa o modelo minimal `W.minimal R`, que o Mathlib escolhe
+++com `Classical.choose`. Por isso provamos, em geral (seção 2), que se `W` já é
+++minimal com boa redução, o modelo escolhido também tem boa redução e a mesma
+++contagem de pontos na fibra especial.
+++
+++Sem `sorry`, sem `admit`, sem axiomas próprios.
+++-/
+++import Mathlib
+++import BSDLeanCM.CM01A
+++
+++namespace BSDLeanCM.EulerBridge
+++
+++open WeierstrassCurve Polynomial IsLocalRing
+++open BSDLeanCM.CM01A
+++
+++/-! ## 1. Invariância da contagem de pontos -/
+++
+++section Generic
+++
+++variable {F F' : Type*} [Field F] [Field F']
+++
+++/-- A contagem de pontos é preservada por isomorfismo de corpos. -/
+++theorem card_point_map (e : F ≃+* F') (W : WeierstrassCurve F) [W.IsElliptic] :
+++    Nat.card (W.map (e : F →+* F')).toAffine.Point = Nat.card W.toAffine.Point := by
+++  rw [Nat.card_congr (Affine.pointEquiv (W.map (e : F →+* F')).toAffine),
+++    Nat.card_congr (Affine.pointEquiv W.toAffine)]
+++  symm
+++  apply Nat.card_congr
+++  refine Equiv.optionCongr (Equiv.subtypeEquiv (e.toEquiv.prodCongr e.toEquiv) ?_)
+++  intro xy
+++  exact (Affine.map_equation W.toAffine e.injective xy.1 xy.2).symm
+++
+++/-- Transformação da equação por uma mudança de variáveis
+++`x = u²x' + r`, `y = u³y' + u²s x' + t`. -/
+++theorem equation_variableChange (W : WeierstrassCurve F) (C : VariableChange F) (x y : F) :
+++    W.toAffine.Equation (C.u ^ 2 * x + C.r) (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t) ↔
+++      (C • W).toAffine.Equation x y := by
+++  have hU : (C.u : F) ≠ 0 := C.u.ne_zero
+++  have hinv : ((C.u⁻¹ : Fˣ) : F) = (C.u : F)⁻¹ := Units.val_inv_eq_inv_val C.u
+++  rw [Affine.equation_iff', Affine.equation_iff']
+++  have key :
+++      (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t) ^ 2
+++        + W.a₁ * (C.u ^ 2 * x + C.r) * (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t)
+++        + W.a₃ * (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t)
+++        - ((C.u ^ 2 * x + C.r) ^ 3 + W.a₂ * (C.u ^ 2 * x + C.r) ^ 2
+++          + W.a₄ * (C.u ^ 2 * x + C.r) + W.a₆)
+++      = (C.u : F) ^ 6 * (y ^ 2 + (C • W).a₁ * x * y + (C • W).a₃ * y
+++          - (x ^ 3 + (C • W).a₂ * x ^ 2 + (C • W).a₄ * x + (C • W).a₆)) := by
+++    simp only [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
+++      variableChange_a₆, hinv]
+++    field_simp
+++    ring
+++  rw [key]
+++  exact ⟨fun h => (mul_eq_zero.mp h).resolve_left (pow_ne_zero _ hU),
+++    fun h => by rw [h, mul_zero]⟩
+++
+++/-- A contagem de pontos é preservada por mudança de variáveis. -/
+++theorem card_point_variableChange (W : WeierstrassCurve F) [W.IsElliptic]
+++    (C : VariableChange F) :
+++    Nat.card (C • W).toAffine.Point = Nat.card W.toAffine.Point := by
+++  rw [Nat.card_congr (Affine.pointEquiv (C • W).toAffine),
+++    Nat.card_congr (Affine.pointEquiv W.toAffine)]
+++  have hU : (C.u : F) ≠ 0 := C.u.ne_zero
+++  let f : F × F ≃ F × F :=
+++    { toFun := fun xy => (C.u ^ 2 * xy.1 + C.r, C.u ^ 3 * xy.2 + C.u ^ 2 * C.s * xy.1 + C.t)
+++      invFun := fun xy => ((xy.1 - C.r) / C.u ^ 2,
+++        (xy.2 - C.s * (xy.1 - C.r) - C.t) / C.u ^ 3)
+++      left_inv := by
+++        rintro ⟨x, y⟩
+++        simp only [Prod.mk.injEq]
+++        constructor <;> field_simp <;> ring
+++      right_inv := by
+++        rintro ⟨x, y⟩
+++        simp only [Prod.mk.injEq]
+++        constructor <;> field_simp <;> ring }
+++  apply Nat.card_congr
+++  refine Equiv.optionCongr (Equiv.subtypeEquiv f ?_)
+++  intro xy
+++  exact (equation_variableChange W C xy.1 xy.2).symm
+++
+++end Generic
+++
+++/-! ## 2. O modelo minimal escolhido pelo Mathlib -/
+++
+++section Minimal
+++
+++variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+++  {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+++
+++open IsDiscreteValuationRing IsDedekindDomain.HeightOneSpectrum
+++
+++/-- Um elemento de `R` fora do ideal maximal tem valuação `1` em `K`. -/
+++theorem valuation_algebraMap_eq_one {r : R} (hr : r ∉ IsLocalRing.maximalIdeal R) :
+++    valuation K (IsDiscreteValuationRing.maximalIdeal R) (algebraMap R K r) = 1 := by
+++  refine le_antisymm (valuation_le_one _ r) ?_
+++  refine not_lt.mp fun h => hr ?_
+++  exact (valuation_lt_one_iff_mem _ r).mp h
+++
+++/-- Se o discriminante de `W` (integral) tem valuação `1`, `W` é minimal. -/
+++theorem isMinimal_of_valuation_Δ_eq_one (W : WeierstrassCurve K) [hW : IsIntegral R W]
+++    (hΔ : valuation K (IsDiscreteValuationRing.maximalIdeal R) W.Δ = 1) :
+++    IsMinimal R W := by
+++  refine ⟨⟨by simpa using hW, fun j _ _ => ?_⟩⟩
+++  have h1 : valuation_Δ_aux R ((1 : VariableChange K) • W) = ⟨1, le_rfl⟩ := by
+++    apply Subtype.ext
+++    simp only [one_smul, valuation_Δ_aux_eq_of_isIntegral, hΔ]
+++  show valuation_Δ_aux R (j • W) ≤ valuation_Δ_aux R ((1 : VariableChange K) • W)
+++  rw [h1]
+++  exact Subtype.coe_le_coe.mp (valuation_Δ_aux R (j • W)).2
+++
+++/-- `Δ` de um modelo minimal com boa redução vem de uma unidade de `R`. -/
+++theorem isUnit_integralModel_Δ (W : WeierstrassCurve K) [HasGoodReduction R W] :
+++    IsUnit (integralModel R W).Δ := by
+++  rw [← IsLocalRing.notMem_maximalIdeal]
+++  intro hmem
+++  have h := (HasGoodReduction.goodReduction (R := R) (W := W))
+++  rw [← integralModel_Δ_eq R W] at h
+++  have := (valuation_lt_one_iff_mem (K := K) (IsDiscreteValuationRing.maximalIdeal R) _).mpr hmem
+++  rw [h] at this
+++  exact lt_irrefl _ this
+++
+++/-- Um elemento de `K` com `x ^ 12 = algebraMap a`, `a` unidade, vem de uma unidade de `R`. -/
+++theorem exists_unit_of_pow_twelve {x : K} {a : Rˣ} (hx : x ^ 12 = algebraMap R K a) :
+++    ∃ v : Rˣ, algebraMap R K v = x := by
+++  have hint : ∀ (z : K) (b : R), z ^ 12 = algebraMap R K b → ∃ r : R, algebraMap R K r = z := by
+++    intro z b hz
+++    refine IsIntegrallyClosed.isIntegral_iff.mp
+++      ⟨X ^ 12 - Polynomial.C b, monic_X_pow_sub_C b (by norm_num), ?_⟩
+++    simp [eval₂_sub, eval₂_X_pow, eval₂_C, hz]
+++  have hx0 : x ≠ 0 := by
+++    intro h
+++    rw [h, zero_pow (by norm_num)] at hx
+++    exact (a.isUnit.map (algebraMap R K)).ne_zero hx.symm
+++  obtain ⟨r, hr⟩ := hint x a hx
+++  obtain ⟨r', hr'⟩ := hint x⁻¹ (a⁻¹ : Rˣ) (by
+++    rw [inv_pow, hx, map_units_inv])
+++  have inj := IsFractionRing.injective R K
+++  have h1 : r * r' = 1 := inj (by rw [map_mul, hr, hr', mul_inv_cancel₀ hx0, map_one])
+++  exact ⟨⟨r, r', h1, by rw [mul_comm]; exact h1⟩, hr⟩
+++
+++/-- Se `W` é minimal com boa redução, o modelo minimal escolhido `W.minimal R`
+++também tem boa redução, e as fibras especiais têm o mesmo número de pontos. -/
+++theorem minimal_good_and_card (W : WeierstrassCurve K) [hgood : HasGoodReduction R W] :
+++    ∃ hg : HasGoodReduction R (W.minimal R),
+++      haveI := hg
+++      haveI : ((W.minimal R).reduction R).IsElliptic :=
+++        (hasGoodReduction_iff_isElliptic_reduction _).mp hg
+++      Nat.card ((W.minimal R).reduction R).toAffine.Point =
+++        Nat.card (W.reduction R).toAffine.Point := by
+++  -- notações
+++  set C₀ : VariableChange K := (W.exists_isMinimal R).choose with hC₀
+++  have hW' : W.minimal R = C₀ • W := rfl
+++  have : IsMinimal R (W.minimal R) := inferInstance
+++  have hvalW : valuation K (IsDiscreteValuationRing.maximalIdeal R) W.Δ = 1 :=
+++    hgood.goodReduction
+++  -- (1) boa redução do modelo escolhido
+++  have hval' : valuation K (IsDiscreteValuationRing.maximalIdeal R) (W.minimal R).Δ = 1 := by
+++    have hmax := (IsMinimal.val_Δ_maximal (R := R) (W := W.minimal R))
+++    have hj : C₀⁻¹ • W.minimal R = W := by rw [hW', inv_smul_smul]
+++    have hPj : IsIntegral R (C₀⁻¹ • W.minimal R) := by rw [hj]; infer_instance
+++    have hle : valuation_Δ_aux R ((1 : VariableChange K) • W.minimal R) ≤
+++        valuation_Δ_aux R (C₀⁻¹ • W.minimal R) := by
+++      have : valuation_Δ_aux R (C₀⁻¹ • W.minimal R) = ⟨1, le_rfl⟩ :=
+++        Subtype.ext (by simp only [hj, valuation_Δ_aux_eq_of_isIntegral, hvalW])
+++      rw [this]
+++      exact Subtype.coe_le_coe.mp (valuation_Δ_aux R _).2
+++    have hge := hmax.2 hPj hle
+++    have h1 : (1 : WithZero (Multiplicative ℤ)) ≤
+++        valuation K (IsDiscreteValuationRing.maximalIdeal R) (W.minimal R).Δ := by
+++      have := (Subtype.coe_le_coe.mpr hge)
+++      simp only [hj, valuation_Δ_aux_eq_of_isIntegral, hvalW, one_smul] at this
+++      exact this
+++    exact le_antisymm (by
+++      rw [← integralModel_Δ_eq R (W.minimal R)]
+++      exact valuation_le_one _ _) h1
+++  have hg : HasGoodReduction R (W.minimal R) := ⟨hval'⟩
+++  refine ⟨hg, ?_⟩
+++  -- (2) `u` é unidade de `R`
+++  have hδ := isUnit_integralModel_Δ (R := R) W
+++  have hδ' := isUnit_integralModel_Δ (R := R) (W.minimal R)
+++  obtain ⟨v, hv⟩ : ∃ v : Rˣ, algebraMap R K v = C₀.u := by
+++    refine exists_unit_of_pow_twelve (a := hδ.unit * hδ'.unit⁻¹) ?_
+++    have hΔ : (W.minimal R).Δ = ((C₀.u⁻¹ : Kˣ) : K) ^ 12 * W.Δ := by
+++      rw [hW', variableChange_Δ]
+++    have hne : (W.minimal R).Δ ≠ 0 := by
+++      rw [← integralModel_Δ_eq R (W.minimal R)]
+++      exact (hδ'.map (algebraMap R K)).ne_zero
+++    rw [Units.val_mul, map_mul, map_units_inv, IsUnit.unit_spec, IsUnit.unit_spec,
+++      integralModel_Δ_eq, integralModel_Δ_eq, hΔ, Units.val_inv_eq_inv_val]
+++    have hu : (C₀.u : K) ≠ 0 := C₀.u.ne_zero
+++    have hWΔ : W.Δ ≠ 0 := by
+++      rw [← integralModel_Δ_eq R W]
+++      exact (hδ.map (algebraMap R K)).ne_zero
+++    field_simp
+++  -- (3) a mudança de variáveis desce a `R`
+++  obtain ⟨CR, hCR⟩ := variableChange_integral_of_u_integral (R := R) (W := W)
+++    (W' := W.minimal R) (CK := C₀) hW'.symm hv
+++  -- (4) modelos integrais
+++  have hint : integralModel R (W.minimal R) = CR • integralModel R W := by
+++    apply WeierstrassCurve.map_injective (IsFractionRing.injective R K)
+++    dsimp only
+++    have e1 := baseChange_integralModel_eq R (W.minimal R)
+++    have e2 := baseChange_integralModel_eq R W
+++    simp only [baseChange] at e1 e2
+++    rw [e1, ← map_variableChange, e2, hW']
+++    rw [← hCR]
+++    rfl
+++  -- (5) reduções
+++  have hred : (W.minimal R).reduction R = (CR.map (residue R)) • (W.reduction R) := by
+++    simp only [reduction, hint, map_variableChange]
+++  have : (W.reduction R).IsElliptic := (hasGoodReduction_iff_isElliptic_reduction _).mp hgood
+++  simp only [hred]
+++  exact card_point_variableChange (W.reduction R) (CR.map (residue R))
+++
+++end Minimal
+++
+++/-! ## 3. A curva `E_N` sobre `ℚ_[p]` e o polinômio local oficial -/
+++
+++section Padic
+++
+++variable (p : ℕ) [hp : Fact p.Prime]
+++
+++/-- `E_N` sobre `ℤ_[p]`. -/
+++noncomputable def curveZ (N : ℤ) : WeierstrassCurve ℤ_[p] :=
+++  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -(432 * (N : ℤ_[p]) ^ 2) }
+++
+++/-- `E_N` sobre `ℚ_[p]`. -/
+++noncomputable def curveQ (N : ℤ) : WeierstrassCurve ℚ_[p] :=
+++  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -(432 * (N : ℚ_[p]) ^ 2) }
+++
+++theorem curveQ_eq_baseChange (N : ℤ) : curveQ p N = (curveZ p N).baseChange ℚ_[p] := by
+++  ext <;> simp [curveQ, curveZ, baseChange]
+++  left
+++  norm_cast
+++
+++instance (N : ℤ) : IsIntegral ℤ_[p] (curveQ p N) :=
+++  ⟨⟨curveZ p N, curveQ_eq_baseChange p N⟩⟩
+++
+++theorem integralModel_curveQ (N : ℤ) : integralModel ℤ_[p] (curveQ p N) = curveZ p N := by
+++  apply WeierstrassCurve.map_injective (IsFractionRing.injective ℤ_[p] ℚ_[p])
+++  dsimp only
+++  have := baseChange_integralModel_eq ℤ_[p] (curveQ p N)
+++  simp only [baseChange] at this
+++  rw [this, curveQ_eq_baseChange]
+++  rfl
+++
+++/-- O mapa `ℤ_[p] → ZMod p` através do corpo residual. -/
+++noncomputable def resZ : ℤ_[p] →+* ZMod p :=
+++  (PadicInt.residueField : ResidueField ℤ_[p] ≃+* ZMod p).toRingHom.comp (residue ℤ_[p])
+++
+++theorem curveZ_map_resZ (N : ℤ) : (curveZ p N).map (resZ p) = curve p N := by
+++  ext <;> simp [curveZ, curve, cN, map_neg, map_mul, map_pow, map_intCast, map_ofNat]
+++
+++theorem curveZ_Δ_notMem (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
+++    (curveZ p N).Δ ∉ IsLocalRing.maximalIdeal ℤ_[p] := by
+++  intro hmem
+++  have h0 : residue ℤ_[p] (curveZ p N).Δ = 0 := (residue_eq_zero_iff _).mpr hmem
+++  apply curve_Δ_ne_zero (p := p) hN
+++  rw [← curveZ_map_resZ, map_Δ]
+++  simp [resZ, h0]
+++
+++theorem curveQ_valuation_Δ (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
+++    IsDedekindDomain.HeightOneSpectrum.valuation ℚ_[p]
+++      (IsDiscreteValuationRing.maximalIdeal ℤ_[p]) (curveQ p N).Δ = 1 := by
+++  rw [← integralModel_Δ_eq ℤ_[p] (curveQ p N), integralModel_curveQ]
+++  exact valuation_algebraMap_eq_one (curveZ_Δ_notMem p N hN)
+++
+++theorem curveQ_hasGoodReduction (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
+++    HasGoodReduction ℤ_[p] (curveQ p N) :=
+++  haveI := isMinimal_of_valuation_Δ_eq_one (R := ℤ_[p]) (curveQ p N) (curveQ_valuation_Δ p N hN)
+++  ⟨curveQ_valuation_Δ p N hN⟩
+++
+++theorem card_residueField : Nat.card (ResidueField ℤ_[p]) = p := by
+++  rw [Nat.card_congr (PadicInt.residueField : ResidueField ℤ_[p] ≃+* ZMod p).toEquiv,
+++    Nat.card_eq_fintype_card, ZMod.card]
+++
+++/-- Na redução do próprio `curveQ`, há `p + 1` pontos. -/
+++theorem card_reduction_curveQ (h3 : p % 3 = 2) (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
+++    haveI := curveQ_hasGoodReduction p N hN
+++    haveI : ((curveQ p N).reduction ℤ_[p]).IsElliptic :=
+++      (hasGoodReduction_iff_isElliptic_reduction _).mp (curveQ_hasGoodReduction p N hN)
+++    Nat.card ((curveQ p N).reduction ℤ_[p]).toAffine.Point = p + 1 := by
+++  have := curveQ_hasGoodReduction p N hN
+++  have hE : ((curveQ p N).reduction ℤ_[p]).IsElliptic :=
+++    (hasGoodReduction_iff_isElliptic_reduction _).mp (curveQ_hasGoodReduction p N hN)
+++  have hmap : ((curveQ p N).reduction ℤ_[p]).map
+++      ((PadicInt.residueField : ResidueField ℤ_[p] ≃+* ZMod p) : ResidueField ℤ_[p] →+* ZMod p)
+++      = curve p N := by
+++    rw [reduction, integralModel_curveQ, WeierstrassCurve.map_map, ← curveZ_map_resZ]
+++    rfl
+++  rw [← card_point_map PadicInt.residueField, hmap]
+++  exact official_card h3 hN
+++
+++/-- **EulerBridge.** O polinômio local oficial do Mathlib para `E_N` em `p`
+++é `1 + p T²` quando `p ≡ 2 (mod 3)` e `p ∤ 6N`. -/
+++theorem localPolynomial_curveQ (h3 : p % 3 = 2) (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
+++    (curveQ p N).localPolynomial ℤ_[p] = 1 + Polynomial.C (p : ℤ) * X ^ 2 := by
+++  have := curveQ_hasGoodReduction p N hN
+++  obtain ⟨hg, hcard⟩ := minimal_good_and_card (R := ℤ_[p]) (curveQ p N)
+++  have hc := card_reduction_curveQ p h3 N hN
+++  unfold localPolynomial
+++  rw [ite_eq_left_of_eq_true _ _ (eq_true hg), card_residueField, hcard, hc]
+++  push_cast
+++  simp
+++
+++end Padic
+++
+++end BSDLeanCM.EulerBridge
++diff --git a/BSDLeanCM/Sanity.lean b/BSDLeanCM/Sanity.lean
++new file mode 100644
++index 0000000..6f86aea
++--- /dev/null
+++++ b/BSDLeanCM/Sanity.lean
++@@ -0,0 +1,12 @@
+++import BSDLeanCM.EulerBridge
+++
+++open BSDLeanCM.CM01A BSDLeanCM.EulerBridge Polynomial
+++
+++/-! Teste de não vacuidade: p = 5 (≡ 2 mod 3), N = 1 (5 ∤ 6). -/
+++instance : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+++
+++example : Nat.card (curve 5 1).toAffine.Point = 6 :=
+++  official_card (p := 5) (by norm_num) (N := 1) (by decide)
+++
+++example : (curveQ 5 1).localPolynomial ℤ_[5] = 1 + C (5 : ℤ) * X ^ 2 := by
+++  simpa using localPolynomial_curveQ 5 (by norm_num) 1 (by decide)
++diff --git a/README.md b/README.md
++new file mode 100644
++index 0000000..5113917
++--- /dev/null
+++++ b/README.md
++@@ -0,0 +1,19 @@
+++# BSD-LEAN-CM
+++
+++Formalização em Lean 4 de contagens de pontos para as curvas CM
+++`E_N : y² = x³ − 432 N²` (multiplicação complexa por inteiros de Eisenstein).
+++
+++* Lean `v4.34.1`; Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`
+++* `BSDLeanCM/CM01A.lean`: `p ≡ 2 (mod 3)` ⇒ cubo bijetivo, `p` soluções afins,
+++  `#E_N(𝔽_p) = p + 1` no tipo oficial `WeierstrassCurve.Affine.Point`, `a_p = 0`.
+++* `BSDLeanCM/EulerBridge.lean`: `(curveQ p N).localPolynomial ℤ_[p] = 1 + p T²`.
+++* `BSDLeanCM/Axioms.lean`: `#print axioms`; `BSDLeanCM/Sanity.lean`: caso p = 5, N = 1.
+++
+++Reproduzir:
+++
+++    lake exe cache get
+++    lake build
+++    lake env lean BSDLeanCM/Axioms.lean
+++    lake env lean BSDLeanCM/Sanity.lean
+++
+++Nenhuma afirmação sobre BSD é feita; CM01A é um lema incondicional.
++diff --git a/lake-manifest.json b/lake-manifest.json
++new file mode 100644
++index 0000000..b7bfec7
++--- /dev/null
+++++ b/lake-manifest.json
++@@ -0,0 +1,96 @@
+++{"version": "1.2.0",
+++ "packagesDir": ".lake/packages",
+++ "packages":
+++ [{"url": "https://github.com/leanprover-community/mathlib4",
+++   "type": "git",
+++   "subDir": null,
+++   "scope": "",
+++   "rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+++   "name": "mathlib",
+++   "manifestFile": "lake-manifest.json",
+++   "inputRev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+++   "inherited": false,
+++   "configFile": "lakefile.lean"},
+++  {"url": "https://github.com/leanprover-community/plausible",
+++   "type": "git",
+++   "subDir": null,
+++   "scope": "leanprover-community",
+++   "rev": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+++   "name": "plausible",
+++   "manifestFile": "lake-manifest.json",
+++   "inputRev": "main",
+++   "inherited": true,
+++   "configFile": "lakefile.toml"},
+++  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+++   "type": "git",
+++   "subDir": null,
+++   "scope": "leanprover-community",
+++   "rev": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+++   "name": "LeanSearchClient",
+++   "manifestFile": "lake-manifest.json",
+++   "inputRev": "main",
+++   "inherited": true,
+++   "configFile": "lakefile.toml"},
+++  {"url": "https://github.com/leanprover-community/import-graph",
+++   "type": "git",
+++   "subDir": null,
+++   "scope": "leanprover-community",
+++   "rev": "e928b72544873815af278d38681b31c0293588e3",
+++   "name": "importGraph",
+++   "manifestFile": "lake-manifest.json",
+++   "inputRev": "main",
+++   "inherited": true,
+++   "configFile": "lakefile.toml"},
+++  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+++   "type": "git",
+++   "subDir": null,
+++   "scope": "leanprover-community",
+++   "rev": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+++   "name": "proofwidgets",
+++   "manifestFile": "lake-manifest.json",
+++   "inputRev": "main",
+++   "inherited": true,
+++   "configFile": "lakefile.lean"},
+++  {"url": "https://github.com/leanprover-community/aesop",
+++   "type": "git",
+++   "subDir": null,
+++   "scope": "leanprover-community",
+++   "rev": "355695d523e41d0554926416cba2a2b3544fbbc9",
+++   "name": "aesop",
+++   "manifestFile": "lake-manifest.json",
+++   "inputRev": "master",
+++   "inherited": true,
+++   "configFile": "lakefile.toml"},
+++  {"url": "https://github.com/leanprover-community/quote4",
+++   "type": "git",
+++   "subDir": null,
+++   "scope": "leanprover-community",
+++   "rev": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+++   "name": "Qq",
+++   "manifestFile": "lake-manifest.json",
+++   "inputRev": "master",
+++   "inherited": true,
+++   "configFile": "lakefile.toml"},
+++  {"url": "https://github.com/leanprover-community/batteries",
+++   "type": "git",
+++   "subDir": null,
+++   "scope": "leanprover-community",
+++   "rev": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+++   "name": "batteries",
+++   "manifestFile": "lake-manifest.json",
+++   "inputRev": "main",
+++   "inherited": true,
+++   "configFile": "lakefile.toml"},
+++  {"url": "https://github.com/leanprover/lean4-cli",
+++   "type": "git",
+++   "subDir": null,
+++   "scope": "leanprover",
+++   "rev": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+++   "name": "Cli",
+++   "manifestFile": "lake-manifest.json",
+++   "inputRev": "v4.34.0",
+++   "inherited": true,
+++   "configFile": "lakefile.toml"}],
+++ "name": "BSDLeanCM",
+++ "lakeDir": ".lake",
+++ "fixedToolchain": false}
++diff --git a/lakefile.toml b/lakefile.toml
++new file mode 100644
++index 0000000..6272588
++--- /dev/null
+++++ b/lakefile.toml
++@@ -0,0 +1,13 @@
+++name = "BSDLeanCM"
+++defaultTargets = ["BSDLeanCM"]
+++
+++[leanOptions]
+++autoImplicit = false
+++
+++[[require]]
+++name = "mathlib"
+++git = "https://github.com/leanprover-community/mathlib4"
+++rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+++
+++[[lean_lib]]
+++name = "BSDLeanCM"
++diff --git a/lean-toolchain b/lean-toolchain
++new file mode 100644
++index 0000000..ba8ebf2
++--- /dev/null
+++++ b/lean-toolchain
++@@ -0,0 +1 @@
+++leanprover/lean4:v4.34.1
++diff --git a/logs/CM01A_EulerBridge.diff b/logs/CM01A_EulerBridge.diff
++new file mode 100644
++index 0000000..7fe5eae
++--- /dev/null
+++++ b/logs/CM01A_EulerBridge.diff
++@@ -0,0 +1,739 @@
+++diff --git a/.gitignore b/.gitignore
+++new file mode 100644
+++index 0000000..c2af55b
+++--- /dev/null
++++++ b/.gitignore
+++@@ -0,0 +1,2 @@
++++.lake/
++++*.zip
+++diff --git a/BSDLeanCM.lean b/BSDLeanCM.lean
+++new file mode 100644
+++index 0000000..e1ac9ef
+++--- /dev/null
++++++ b/BSDLeanCM.lean
+++@@ -0,0 +1,2 @@
++++import BSDLeanCM.CM01A
++++import BSDLeanCM.EulerBridge
+++diff --git a/BSDLeanCM/Axioms.lean b/BSDLeanCM/Axioms.lean
+++new file mode 100644
+++index 0000000..7929667
+++--- /dev/null
++++++ b/BSDLeanCM/Axioms.lean
+++@@ -0,0 +1,22 @@
++++import BSDLeanCM.CM01A
++++import BSDLeanCM.EulerBridge
++++
++++open BSDLeanCM.CM01A BSDLeanCM.EulerBridge
++++
++++#print axioms cubeInvExp_spec
++++#print axioms cubeInv_right
++++#print axioms cubeInv_left
++++#print axioms cube_bijective
++++#print axioms affineEquiv
++++#print axioms affine_card
++++#print axioms countModel_card
++++#print axioms localTrace_eq_zero
++++#print axioms curve_Δ
++++#print axioms curve_isElliptic
++++#print axioms officialEquiv
++++#print axioms official_card
++++#print axioms official_localTrace_eq_zero
++++#print axioms card_point_variableChange
++++#print axioms minimal_good_and_card
++++#print axioms curveQ_hasGoodReduction
++++#print axioms localPolynomial_curveQ
+++diff --git a/BSDLeanCM/CM01A.lean b/BSDLeanCM/CM01A.lean
+++new file mode 100644
+++index 0000000..1bbf0c4
+++--- /dev/null
++++++ b/BSDLeanCM/CM01A.lean
+++@@ -0,0 +1,163 @@
++++/-
++++BSD-LEAN-CM · CM01A
++++
++++Para um primo `p ≡ 2 (mod 3)` e a curva `E_N : y² = x³ − 432 N²` sobre `ZMod p`:
++++
++++* `x ↦ x³` é bijetiva em `ZMod p` (inversa `x ↦ x ^ k`, `k = (2p − 1)/3`);
++++* há exatamente `p` soluções afins;
++++* com o ponto no infinito há `p + 1` pontos, no tipo oficial do Mathlib
++++  `WeierstrassCurve.Affine.Point`, quando `p ∤ 6N`;
++++* o traço local `a_p = p + 1 − #E_N(𝔽_p)` é zero.
++++
++++A contagem afim não depende de `p ∤ 6N`; essa hipótese só é usada para a
++++não singularidade (`Δ = −2¹²·3⁹·N⁴ ≠ 0`), que é o que o Mathlib exige para
++++identificar `Point` com `Option (soluções afins)`.
++++
++++Sem `sorry`, sem `admit`, sem axiomas próprios.
++++-/
++++import Mathlib
++++
++++namespace BSDLeanCM.CM01A
++++
++++open WeierstrassCurve
++++
++++variable {p : ℕ} [hp : Fact p.Prime]
++++
++++/-! ## 1. A raiz cúbica em `ZMod p` para `p ≡ 2 (mod 3)` -/
++++
++++/-- O expoente `k = (2p − 1)/3`. -/
++++def cubeInvExp (p : ℕ) : ℕ := (2 * p - 1) / 3
++++
++++/-- `3k = 2(p − 1) + 1` quando `p ≡ 2 (mod 3)`. -/
++++theorem cubeInvExp_spec {p : ℕ} (h3 : p % 3 = 2) :
++++    3 * cubeInvExp p = 2 * (p - 1) + 1 := by
++++  unfold cubeInvExp
++++  omega
++++
++++/-- A inversa da aplicação cubo: `x ↦ x ^ k`. -/
++++def cubeInv (p : ℕ) (x : ZMod p) : ZMod p := x ^ cubeInvExp p
++++
++++/-- Fermat na forma `x ^ (2(p−1)+1) = x`, válida também para `x = 0`. -/
++++theorem pow_two_mul_pred_succ (x : ZMod p) : x ^ (2 * (p - 1) + 1) = x := by
++++  have hp1 : 1 ≤ p := hp.out.one_lt.le
++++  have h : 2 * (p - 1) + 1 = p + (p - 1) := by omega
++++  rw [h, pow_add, ZMod.pow_card, ← pow_succ', Nat.sub_add_cancel hp1, ZMod.pow_card]
++++
++++/-- `x ^ (3k) = x` para todo `x : ZMod p`. -/
++++theorem pow_three_mul_cubeInvExp (h3 : p % 3 = 2) (x : ZMod p) :
++++    x ^ (3 * cubeInvExp p) = x := by
++++  rw [cubeInvExp_spec h3, pow_two_mul_pred_succ]
++++
++++theorem cubeInv_right (h3 : p % 3 = 2) (x : ZMod p) : cubeInv p x ^ 3 = x := by
++++  rw [cubeInv, ← pow_mul, mul_comm, pow_three_mul_cubeInvExp h3]
++++
++++theorem cubeInv_left (h3 : p % 3 = 2) (x : ZMod p) : cubeInv p (x ^ 3) = x := by
++++  rw [cubeInv, ← pow_mul, pow_three_mul_cubeInvExp h3]
++++
++++/-- A aplicação cubo é bijetiva em `ZMod p` quando `p ≡ 2 (mod 3)`. -/
++++theorem cube_bijective (h3 : p % 3 = 2) :
++++    Function.Bijective (fun x : ZMod p => x ^ 3) :=
++++  Function.bijective_iff_has_inverse.mpr
++++    ⟨cubeInv p, cubeInv_left h3, cubeInv_right h3⟩
++++
++++/-! ## 2. Soluções afins de `y² = x³ − 432 N²` -/
++++
++++/-- A constante `432 N²` em `ZMod p`. -/
++++def cN (p : ℕ) (N : ℤ) : ZMod p := 432 * (N : ZMod p) ^ 2
++++
++++/-- O modelo explícito das soluções afins de `y² = x³ − 432 N²`. -/
++++def AffineSolutions (p : ℕ) (N : ℤ) : Type :=
++++  {xy : ZMod p × ZMod p // xy.2 ^ 2 = xy.1 ^ 3 - cN p N}
++++
++++/-- Equivalência entre as soluções afins e `ZMod p`: `(x, y) ↦ y`,
++++com inversa `y ↦ ((y² + 432N²)^k, y)`. -/
++++def affineEquiv (h3 : p % 3 = 2) (N : ℤ) : AffineSolutions p N ≃ ZMod p where
++++  toFun s := s.1.2
++++  invFun y := ⟨(cubeInv p (y ^ 2 + cN p N), y), by
++++    simp only [cubeInv_right h3, add_sub_cancel_right]⟩
++++  left_inv := by
++++    rintro ⟨⟨x, y⟩, h⟩
++++    simp only at h
++++    apply Subtype.ext
++++    simp only [h, sub_add_cancel, cubeInv_left h3]
++++  right_inv _ := rfl
++++
++++instance (N : ℤ) : Finite (AffineSolutions p N) :=
++++  Subtype.finite
++++
++++/-- Existem exatamente `p` soluções afins (sem precisar de `p ∤ 6N`). -/
++++theorem affine_card (h3 : p % 3 = 2) (N : ℤ) : Nat.card (AffineSolutions p N) = p := by
++++  rw [Nat.card_congr (affineEquiv h3 N), Nat.card_eq_fintype_card, ZMod.card]
++++
++++/-- O modelo de contagem: `none` é o ponto no infinito. -/
++++abbrev CountModel (p : ℕ) (N : ℤ) : Type := Option (AffineSolutions p N)
++++
++++theorem countModel_card (h3 : p % 3 = 2) (N : ℤ) : Nat.card (CountModel p N) = p + 1 := by
++++  rw [Finite.card_option, affine_card h3]
++++
++++/-- O traço local do modelo. -/
++++noncomputable def localTrace (p : ℕ) (N : ℤ) : ℤ := (p : ℤ) + 1 - Nat.card (CountModel p N)
++++
++++theorem localTrace_eq_zero (h3 : p % 3 = 2) (N : ℤ) : localTrace p N = 0 := by
++++  rw [localTrace, countModel_card h3]
++++  push_cast
++++  ring
++++
++++/-! ## 3. A curva de Weierstrass oficial do Mathlib -/
++++
++++/-- `E_N : y² = x³ − 432 N²` como `WeierstrassCurve (ZMod p)`. -/
++++def curve (p : ℕ) (N : ℤ) : WeierstrassCurve (ZMod p) :=
++++  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -cN p N }
++++
++++/-- Discriminante: `Δ = −2¹²·3⁹·N⁴`. -/
++++theorem curve_Δ (N : ℤ) : (curve p N).Δ = -(2 ^ 12 * 3 ^ 9 * (N : ZMod p) ^ 4) := by
++++  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
++++    WeierstrassCurve.b₆, WeierstrassCurve.b₈, curve, cN]
++++  ring
++++
++++/-- Não singularidade quando `p ∤ 6N`. -/
++++theorem curve_Δ_ne_zero {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) : (curve p N).Δ ≠ 0 := by
++++  have h6 : (6 : ZMod p) * (N : ZMod p) ≠ 0 := by
++++    intro h
++++    apply hN
++++    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
++++    push_cast
++++    exact h
++++  have h6' : (6 : ZMod p) = 2 * 3 := by norm_num
++++  rw [h6'] at h6
++++  have h2 : (2 : ZMod p) ≠ 0 := fun h => h6 (by rw [h]; ring)
++++  have h3 : (3 : ZMod p) ≠ 0 := fun h => h6 (by rw [h]; ring)
++++  have hN' : (N : ZMod p) ≠ 0 := fun h => h6 (by rw [h]; ring)
++++  rw [curve_Δ, neg_ne_zero]
++++  exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ h2) (pow_ne_zero _ h3)) (pow_ne_zero _ hN')
++++
++++theorem curve_isElliptic {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) : (curve p N).IsElliptic :=
++++  (curve p N).isElliptic_iff.mpr (isUnit_iff_ne_zero.mpr (curve_Δ_ne_zero hN))
++++
++++/-- A equação oficial de Mathlib coincide com `y² = x³ − 432 N²`. -/
++++theorem curve_equation_iff (N : ℤ) (x y : ZMod p) :
++++    (curve p N).toAffine.Equation x y ↔ y ^ 2 = x ^ 3 - cN p N := by
++++  rw [Affine.equation_iff]
++++  simp only [curve, zero_mul, add_zero, sub_eq_add_neg]
++++
++++/-- Equivalência entre o tipo oficial de pontos `(curve p N).toAffine.Point`
++++e o modelo `Option AffineSolutions` (com `none` = ponto no infinito). -/
++++noncomputable def officialEquiv {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) :
++++    (curve p N).toAffine.Point ≃ CountModel p N :=
++++  haveI := curve_isElliptic hN
++++  (Affine.pointEquiv (curve p N).toAffine).trans
++++    (Equiv.optionCongr (Equiv.subtypeEquivRight fun xy => curve_equation_iff N xy.1 xy.2))
++++
++++/-- `#E_N(𝔽_p) = p + 1` no tipo oficial do Mathlib. -/
++++theorem official_card (h3 : p % 3 = 2) {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) :
++++    Nat.card (curve p N).toAffine.Point = p + 1 := by
++++  rw [Nat.card_congr (officialEquiv hN), countModel_card h3]
++++
++++/-- `a_p = p + 1 − #E_N(𝔽_p) = 0` no tipo oficial do Mathlib. -/
++++theorem official_localTrace_eq_zero (h3 : p % 3 = 2) {N : ℤ} (hN : ¬ (p : ℤ) ∣ 6 * N) :
++++    (p : ℤ) + 1 - Nat.card (curve p N).toAffine.Point = 0 := by
++++  rw [official_card h3 hN]
++++  push_cast
++++  ring
++++
++++end BSDLeanCM.CM01A
+++diff --git a/BSDLeanCM/EulerBridge.lean b/BSDLeanCM/EulerBridge.lean
+++new file mode 100644
+++index 0000000..1f4658b
+++--- /dev/null
++++++ b/BSDLeanCM/EulerBridge.lean
+++@@ -0,0 +1,317 @@
++++/-
++++BSD-LEAN-CM · EulerBridge (para CM01A)
++++
++++Liga a contagem de CM01A ao polinômio local oficial do Mathlib,
++++`WeierstrassCurve.localPolynomial`, para `E_N : y² = x³ − 432 N²` sobre `ℚ_[p]`
++++com anel de valorização `ℤ_[p]`:
++++
++++  `(curveQ p N).localPolynomial ℤ_[p] = 1 + p T²`  para `p ≡ 2 (mod 3)`, `p ∤ 6N`.
++++
++++O `localPolynomial` usa o modelo minimal `W.minimal R`, que o Mathlib escolhe
++++com `Classical.choose`. Por isso provamos, em geral (seção 2), que se `W` já é
++++minimal com boa redução, o modelo escolhido também tem boa redução e a mesma
++++contagem de pontos na fibra especial.
++++
++++Sem `sorry`, sem `admit`, sem axiomas próprios.
++++-/
++++import Mathlib
++++import BSDLeanCM.CM01A
++++
++++namespace BSDLeanCM.EulerBridge
++++
++++open WeierstrassCurve Polynomial IsLocalRing
++++open BSDLeanCM.CM01A
++++
++++/-! ## 1. Invariância da contagem de pontos -/
++++
++++section Generic
++++
++++variable {F F' : Type*} [Field F] [Field F']
++++
++++/-- A contagem de pontos é preservada por isomorfismo de corpos. -/
++++theorem card_point_map (e : F ≃+* F') (W : WeierstrassCurve F) [W.IsElliptic] :
++++    Nat.card (W.map (e : F →+* F')).toAffine.Point = Nat.card W.toAffine.Point := by
++++  rw [Nat.card_congr (Affine.pointEquiv (W.map (e : F →+* F')).toAffine),
++++    Nat.card_congr (Affine.pointEquiv W.toAffine)]
++++  symm
++++  apply Nat.card_congr
++++  refine Equiv.optionCongr (Equiv.subtypeEquiv (e.toEquiv.prodCongr e.toEquiv) ?_)
++++  intro xy
++++  exact (Affine.map_equation W.toAffine e.injective xy.1 xy.2).symm
++++
++++/-- Transformação da equação por uma mudança de variáveis
++++`x = u²x' + r`, `y = u³y' + u²s x' + t`. -/
++++theorem equation_variableChange (W : WeierstrassCurve F) (C : VariableChange F) (x y : F) :
++++    W.toAffine.Equation (C.u ^ 2 * x + C.r) (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t) ↔
++++      (C • W).toAffine.Equation x y := by
++++  have hU : (C.u : F) ≠ 0 := C.u.ne_zero
++++  have hinv : ((C.u⁻¹ : Fˣ) : F) = (C.u : F)⁻¹ := Units.val_inv_eq_inv_val C.u
++++  rw [Affine.equation_iff', Affine.equation_iff']
++++  have key :
++++      (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t) ^ 2
++++        + W.a₁ * (C.u ^ 2 * x + C.r) * (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t)
++++        + W.a₃ * (C.u ^ 3 * y + C.u ^ 2 * C.s * x + C.t)
++++        - ((C.u ^ 2 * x + C.r) ^ 3 + W.a₂ * (C.u ^ 2 * x + C.r) ^ 2
++++          + W.a₄ * (C.u ^ 2 * x + C.r) + W.a₆)
++++      = (C.u : F) ^ 6 * (y ^ 2 + (C • W).a₁ * x * y + (C • W).a₃ * y
++++          - (x ^ 3 + (C • W).a₂ * x ^ 2 + (C • W).a₄ * x + (C • W).a₆)) := by
++++    simp only [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
++++      variableChange_a₆, hinv]
++++    field_simp
++++    ring
++++  rw [key]
++++  exact ⟨fun h => (mul_eq_zero.mp h).resolve_left (pow_ne_zero _ hU),
++++    fun h => by rw [h, mul_zero]⟩
++++
++++/-- A contagem de pontos é preservada por mudança de variáveis. -/
++++theorem card_point_variableChange (W : WeierstrassCurve F) [W.IsElliptic]
++++    (C : VariableChange F) :
++++    Nat.card (C • W).toAffine.Point = Nat.card W.toAffine.Point := by
++++  rw [Nat.card_congr (Affine.pointEquiv (C • W).toAffine),
++++    Nat.card_congr (Affine.pointEquiv W.toAffine)]
++++  have hU : (C.u : F) ≠ 0 := C.u.ne_zero
++++  let f : F × F ≃ F × F :=
++++    { toFun := fun xy => (C.u ^ 2 * xy.1 + C.r, C.u ^ 3 * xy.2 + C.u ^ 2 * C.s * xy.1 + C.t)
++++      invFun := fun xy => ((xy.1 - C.r) / C.u ^ 2,
++++        (xy.2 - C.s * (xy.1 - C.r) - C.t) / C.u ^ 3)
++++      left_inv := by
++++        rintro ⟨x, y⟩
++++        simp only [Prod.mk.injEq]
++++        constructor <;> field_simp <;> ring
++++      right_inv := by
++++        rintro ⟨x, y⟩
++++        simp only [Prod.mk.injEq]
++++        constructor <;> field_simp <;> ring }
++++  apply Nat.card_congr
++++  refine Equiv.optionCongr (Equiv.subtypeEquiv f ?_)
++++  intro xy
++++  exact (equation_variableChange W C xy.1 xy.2).symm
++++
++++end Generic
++++
++++/-! ## 2. O modelo minimal escolhido pelo Mathlib -/
++++
++++section Minimal
++++
++++variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
++++  {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
++++
++++open IsDiscreteValuationRing IsDedekindDomain.HeightOneSpectrum
++++
++++/-- Um elemento de `R` fora do ideal maximal tem valuação `1` em `K`. -/
++++theorem valuation_algebraMap_eq_one {r : R} (hr : r ∉ IsLocalRing.maximalIdeal R) :
++++    valuation K (IsDiscreteValuationRing.maximalIdeal R) (algebraMap R K r) = 1 := by
++++  refine le_antisymm (valuation_le_one _ r) ?_
++++  refine not_lt.mp fun h => hr ?_
++++  exact (valuation_lt_one_iff_mem _ r).mp h
++++
++++/-- Se o discriminante de `W` (integral) tem valuação `1`, `W` é minimal. -/
++++theorem isMinimal_of_valuation_Δ_eq_one (W : WeierstrassCurve K) [hW : IsIntegral R W]
++++    (hΔ : valuation K (IsDiscreteValuationRing.maximalIdeal R) W.Δ = 1) :
++++    IsMinimal R W := by
++++  refine ⟨⟨by simpa using hW, fun j _ _ => ?_⟩⟩
++++  have h1 : valuation_Δ_aux R ((1 : VariableChange K) • W) = ⟨1, le_rfl⟩ := by
++++    apply Subtype.ext
++++    simp only [one_smul, valuation_Δ_aux_eq_of_isIntegral, hΔ]
++++  show valuation_Δ_aux R (j • W) ≤ valuation_Δ_aux R ((1 : VariableChange K) • W)
++++  rw [h1]
++++  exact Subtype.coe_le_coe.mp (valuation_Δ_aux R (j • W)).2
++++
++++/-- `Δ` de um modelo minimal com boa redução vem de uma unidade de `R`. -/
++++theorem isUnit_integralModel_Δ (W : WeierstrassCurve K) [HasGoodReduction R W] :
++++    IsUnit (integralModel R W).Δ := by
++++  rw [← IsLocalRing.notMem_maximalIdeal]
++++  intro hmem
++++  have h := (HasGoodReduction.goodReduction (R := R) (W := W))
++++  rw [← integralModel_Δ_eq R W] at h
++++  have := (valuation_lt_one_iff_mem (K := K) (IsDiscreteValuationRing.maximalIdeal R) _).mpr hmem
++++  rw [h] at this
++++  exact lt_irrefl _ this
++++
++++/-- Um elemento de `K` com `x ^ 12 = algebraMap a`, `a` unidade, vem de uma unidade de `R`. -/
++++theorem exists_unit_of_pow_twelve {x : K} {a : Rˣ} (hx : x ^ 12 = algebraMap R K a) :
++++    ∃ v : Rˣ, algebraMap R K v = x := by
++++  have hint : ∀ (z : K) (b : R), z ^ 12 = algebraMap R K b → ∃ r : R, algebraMap R K r = z := by
++++    intro z b hz
++++    refine IsIntegrallyClosed.isIntegral_iff.mp
++++      ⟨X ^ 12 - Polynomial.C b, monic_X_pow_sub_C b (by norm_num), ?_⟩
++++    simp [eval₂_sub, eval₂_X_pow, eval₂_C, hz]
++++  have hx0 : x ≠ 0 := by
++++    intro h
++++    rw [h, zero_pow (by norm_num)] at hx
++++    exact (a.isUnit.map (algebraMap R K)).ne_zero hx.symm
++++  obtain ⟨r, hr⟩ := hint x a hx
++++  obtain ⟨r', hr'⟩ := hint x⁻¹ (a⁻¹ : Rˣ) (by
++++    rw [inv_pow, hx, map_units_inv])
++++  have inj := IsFractionRing.injective R K
++++  have h1 : r * r' = 1 := inj (by rw [map_mul, hr, hr', mul_inv_cancel₀ hx0, map_one])
++++  exact ⟨⟨r, r', h1, by rw [mul_comm]; exact h1⟩, hr⟩
++++
++++/-- Se `W` é minimal com boa redução, o modelo minimal escolhido `W.minimal R`
++++também tem boa redução, e as fibras especiais têm o mesmo número de pontos. -/
++++theorem minimal_good_and_card (W : WeierstrassCurve K) [hgood : HasGoodReduction R W] :
++++    ∃ hg : HasGoodReduction R (W.minimal R),
++++      haveI := hg
++++      haveI : ((W.minimal R).reduction R).IsElliptic :=
++++        (hasGoodReduction_iff_isElliptic_reduction _).mp hg
++++      Nat.card ((W.minimal R).reduction R).toAffine.Point =
++++        Nat.card (W.reduction R).toAffine.Point := by
++++  -- notações
++++  set C₀ : VariableChange K := (W.exists_isMinimal R).choose with hC₀
++++  have hW' : W.minimal R = C₀ • W := rfl
++++  have : IsMinimal R (W.minimal R) := inferInstance
++++  have hvalW : valuation K (IsDiscreteValuationRing.maximalIdeal R) W.Δ = 1 :=
++++    hgood.goodReduction
++++  -- (1) boa redução do modelo escolhido
++++  have hval' : valuation K (IsDiscreteValuationRing.maximalIdeal R) (W.minimal R).Δ = 1 := by
++++    have hmax := (IsMinimal.val_Δ_maximal (R := R) (W := W.minimal R))
++++    have hj : C₀⁻¹ • W.minimal R = W := by rw [hW', inv_smul_smul]
++++    have hPj : IsIntegral R (C₀⁻¹ • W.minimal R) := by rw [hj]; infer_instance
++++    have hle : valuation_Δ_aux R ((1 : VariableChange K) • W.minimal R) ≤
++++        valuation_Δ_aux R (C₀⁻¹ • W.minimal R) := by
++++      have : valuation_Δ_aux R (C₀⁻¹ • W.minimal R) = ⟨1, le_rfl⟩ :=
++++        Subtype.ext (by simp only [hj, valuation_Δ_aux_eq_of_isIntegral, hvalW])
++++      rw [this]
++++      exact Subtype.coe_le_coe.mp (valuation_Δ_aux R _).2
++++    have hge := hmax.2 hPj hle
++++    have h1 : (1 : WithZero (Multiplicative ℤ)) ≤
++++        valuation K (IsDiscreteValuationRing.maximalIdeal R) (W.minimal R).Δ := by
++++      have := (Subtype.coe_le_coe.mpr hge)
++++      simp only [hj, valuation_Δ_aux_eq_of_isIntegral, hvalW, one_smul] at this
++++      exact this
++++    exact le_antisymm (by
++++      rw [← integralModel_Δ_eq R (W.minimal R)]
++++      exact valuation_le_one _ _) h1
++++  have hg : HasGoodReduction R (W.minimal R) := ⟨hval'⟩
++++  refine ⟨hg, ?_⟩
++++  -- (2) `u` é unidade de `R`
++++  have hδ := isUnit_integralModel_Δ (R := R) W
++++  have hδ' := isUnit_integralModel_Δ (R := R) (W.minimal R)
++++  obtain ⟨v, hv⟩ : ∃ v : Rˣ, algebraMap R K v = C₀.u := by
++++    refine exists_unit_of_pow_twelve (a := hδ.unit * hδ'.unit⁻¹) ?_
++++    have hΔ : (W.minimal R).Δ = ((C₀.u⁻¹ : Kˣ) : K) ^ 12 * W.Δ := by
++++      rw [hW', variableChange_Δ]
++++    have hne : (W.minimal R).Δ ≠ 0 := by
++++      rw [← integralModel_Δ_eq R (W.minimal R)]
++++      exact (hδ'.map (algebraMap R K)).ne_zero
++++    rw [Units.val_mul, map_mul, map_units_inv, IsUnit.unit_spec, IsUnit.unit_spec,
++++      integralModel_Δ_eq, integralModel_Δ_eq, hΔ, Units.val_inv_eq_inv_val]
++++    have hu : (C₀.u : K) ≠ 0 := C₀.u.ne_zero
++++    have hWΔ : W.Δ ≠ 0 := by
++++      rw [← integralModel_Δ_eq R W]
++++      exact (hδ.map (algebraMap R K)).ne_zero
++++    field_simp
++++  -- (3) a mudança de variáveis desce a `R`
++++  obtain ⟨CR, hCR⟩ := variableChange_integral_of_u_integral (R := R) (W := W)
++++    (W' := W.minimal R) (CK := C₀) hW'.symm hv
++++  -- (4) modelos integrais
++++  have hint : integralModel R (W.minimal R) = CR • integralModel R W := by
++++    apply WeierstrassCurve.map_injective (IsFractionRing.injective R K)
++++    dsimp only
++++    have e1 := baseChange_integralModel_eq R (W.minimal R)
++++    have e2 := baseChange_integralModel_eq R W
++++    simp only [baseChange] at e1 e2
++++    rw [e1, ← map_variableChange, e2, hW']
++++    rw [← hCR]
++++    rfl
++++  -- (5) reduções
++++  have hred : (W.minimal R).reduction R = (CR.map (residue R)) • (W.reduction R) := by
++++    simp only [reduction, hint, map_variableChange]
++++  have : (W.reduction R).IsElliptic := (hasGoodReduction_iff_isElliptic_reduction _).mp hgood
++++  simp only [hred]
++++  exact card_point_variableChange (W.reduction R) (CR.map (residue R))
++++
++++end Minimal
++++
++++/-! ## 3. A curva `E_N` sobre `ℚ_[p]` e o polinômio local oficial -/
++++
++++section Padic
++++
++++variable (p : ℕ) [hp : Fact p.Prime]
++++
++++/-- `E_N` sobre `ℤ_[p]`. -/
++++noncomputable def curveZ (N : ℤ) : WeierstrassCurve ℤ_[p] :=
++++  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -(432 * (N : ℤ_[p]) ^ 2) }
++++
++++/-- `E_N` sobre `ℚ_[p]`. -/
++++noncomputable def curveQ (N : ℤ) : WeierstrassCurve ℚ_[p] :=
++++  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -(432 * (N : ℚ_[p]) ^ 2) }
++++
++++theorem curveQ_eq_baseChange (N : ℤ) : curveQ p N = (curveZ p N).baseChange ℚ_[p] := by
++++  ext <;> simp [curveQ, curveZ, baseChange]
++++  left
++++  norm_cast
++++
++++instance (N : ℤ) : IsIntegral ℤ_[p] (curveQ p N) :=
++++  ⟨⟨curveZ p N, curveQ_eq_baseChange p N⟩⟩
++++
++++theorem integralModel_curveQ (N : ℤ) : integralModel ℤ_[p] (curveQ p N) = curveZ p N := by
++++  apply WeierstrassCurve.map_injective (IsFractionRing.injective ℤ_[p] ℚ_[p])
++++  dsimp only
++++  have := baseChange_integralModel_eq ℤ_[p] (curveQ p N)
++++  simp only [baseChange] at this
++++  rw [this, curveQ_eq_baseChange]
++++  rfl
++++
++++/-- O mapa `ℤ_[p] → ZMod p` através do corpo residual. -/
++++noncomputable def resZ : ℤ_[p] →+* ZMod p :=
++++  (PadicInt.residueField : ResidueField ℤ_[p] ≃+* ZMod p).toRingHom.comp (residue ℤ_[p])
++++
++++theorem curveZ_map_resZ (N : ℤ) : (curveZ p N).map (resZ p) = curve p N := by
++++  ext <;> simp [curveZ, curve, cN, map_neg, map_mul, map_pow, map_intCast, map_ofNat]
++++
++++theorem curveZ_Δ_notMem (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
++++    (curveZ p N).Δ ∉ IsLocalRing.maximalIdeal ℤ_[p] := by
++++  intro hmem
++++  have h0 : residue ℤ_[p] (curveZ p N).Δ = 0 := (residue_eq_zero_iff _).mpr hmem
++++  apply curve_Δ_ne_zero (p := p) hN
++++  rw [← curveZ_map_resZ, map_Δ]
++++  simp [resZ, h0]
++++
++++theorem curveQ_valuation_Δ (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
++++    IsDedekindDomain.HeightOneSpectrum.valuation ℚ_[p]
++++      (IsDiscreteValuationRing.maximalIdeal ℤ_[p]) (curveQ p N).Δ = 1 := by
++++  rw [← integralModel_Δ_eq ℤ_[p] (curveQ p N), integralModel_curveQ]
++++  exact valuation_algebraMap_eq_one (curveZ_Δ_notMem p N hN)
++++
++++theorem curveQ_hasGoodReduction (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
++++    HasGoodReduction ℤ_[p] (curveQ p N) :=
++++  haveI := isMinimal_of_valuation_Δ_eq_one (R := ℤ_[p]) (curveQ p N) (curveQ_valuation_Δ p N hN)
++++  ⟨curveQ_valuation_Δ p N hN⟩
++++
++++theorem card_residueField : Nat.card (ResidueField ℤ_[p]) = p := by
++++  rw [Nat.card_congr (PadicInt.residueField : ResidueField ℤ_[p] ≃+* ZMod p).toEquiv,
++++    Nat.card_eq_fintype_card, ZMod.card]
++++
++++/-- Na redução do próprio `curveQ`, há `p + 1` pontos. -/
++++theorem card_reduction_curveQ (h3 : p % 3 = 2) (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
++++    haveI := curveQ_hasGoodReduction p N hN
++++    haveI : ((curveQ p N).reduction ℤ_[p]).IsElliptic :=
++++      (hasGoodReduction_iff_isElliptic_reduction _).mp (curveQ_hasGoodReduction p N hN)
++++    Nat.card ((curveQ p N).reduction ℤ_[p]).toAffine.Point = p + 1 := by
++++  have := curveQ_hasGoodReduction p N hN
++++  have hE : ((curveQ p N).reduction ℤ_[p]).IsElliptic :=
++++    (hasGoodReduction_iff_isElliptic_reduction _).mp (curveQ_hasGoodReduction p N hN)
++++  have hmap : ((curveQ p N).reduction ℤ_[p]).map
++++      ((PadicInt.residueField : ResidueField ℤ_[p] ≃+* ZMod p) : ResidueField ℤ_[p] →+* ZMod p)
++++      = curve p N := by
++++    rw [reduction, integralModel_curveQ, WeierstrassCurve.map_map, ← curveZ_map_resZ]
++++    rfl
++++  rw [← card_point_map PadicInt.residueField, hmap]
++++  exact official_card h3 hN
++++
++++/-- **EulerBridge.** O polinômio local oficial do Mathlib para `E_N` em `p`
++++é `1 + p T²` quando `p ≡ 2 (mod 3)` e `p ∤ 6N`. -/
++++theorem localPolynomial_curveQ (h3 : p % 3 = 2) (N : ℤ) (hN : ¬ (p : ℤ) ∣ 6 * N) :
++++    (curveQ p N).localPolynomial ℤ_[p] = 1 + Polynomial.C (p : ℤ) * X ^ 2 := by
++++  have := curveQ_hasGoodReduction p N hN
++++  obtain ⟨hg, hcard⟩ := minimal_good_and_card (R := ℤ_[p]) (curveQ p N)
++++  have hc := card_reduction_curveQ p h3 N hN
++++  unfold localPolynomial
++++  rw [ite_eq_left_of_eq_true _ _ (eq_true hg), card_residueField, hcard, hc]
++++  push_cast
++++  simp
++++
++++end Padic
++++
++++end BSDLeanCM.EulerBridge
+++diff --git a/BSDLeanCM/Sanity.lean b/BSDLeanCM/Sanity.lean
+++new file mode 100644
+++index 0000000..6f86aea
+++--- /dev/null
++++++ b/BSDLeanCM/Sanity.lean
+++@@ -0,0 +1,12 @@
++++import BSDLeanCM.EulerBridge
++++
++++open BSDLeanCM.CM01A BSDLeanCM.EulerBridge Polynomial
++++
++++/-! Teste de não vacuidade: p = 5 (≡ 2 mod 3), N = 1 (5 ∤ 6). -/
++++instance : Fact (Nat.Prime 5) := ⟨by norm_num⟩
++++
++++example : Nat.card (curve 5 1).toAffine.Point = 6 :=
++++  official_card (p := 5) (by norm_num) (N := 1) (by decide)
++++
++++example : (curveQ 5 1).localPolynomial ℤ_[5] = 1 + C (5 : ℤ) * X ^ 2 := by
++++  simpa using localPolynomial_curveQ 5 (by norm_num) 1 (by decide)
+++diff --git a/README.md b/README.md
+++new file mode 100644
+++index 0000000..5113917
+++--- /dev/null
++++++ b/README.md
+++@@ -0,0 +1,19 @@
++++# BSD-LEAN-CM
++++
++++Formalização em Lean 4 de contagens de pontos para as curvas CM
++++`E_N : y² = x³ − 432 N²` (multiplicação complexa por inteiros de Eisenstein).
++++
++++* Lean `v4.34.1`; Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`
++++* `BSDLeanCM/CM01A.lean`: `p ≡ 2 (mod 3)` ⇒ cubo bijetivo, `p` soluções afins,
++++  `#E_N(𝔽_p) = p + 1` no tipo oficial `WeierstrassCurve.Affine.Point`, `a_p = 0`.
++++* `BSDLeanCM/EulerBridge.lean`: `(curveQ p N).localPolynomial ℤ_[p] = 1 + p T²`.
++++* `BSDLeanCM/Axioms.lean`: `#print axioms`; `BSDLeanCM/Sanity.lean`: caso p = 5, N = 1.
++++
++++Reproduzir:
++++
++++    lake exe cache get
++++    lake build
++++    lake env lean BSDLeanCM/Axioms.lean
++++    lake env lean BSDLeanCM/Sanity.lean
++++
++++Nenhuma afirmação sobre BSD é feita; CM01A é um lema incondicional.
+++diff --git a/lake-manifest.json b/lake-manifest.json
+++new file mode 100644
+++index 0000000..b7bfec7
+++--- /dev/null
++++++ b/lake-manifest.json
+++@@ -0,0 +1,96 @@
++++{"version": "1.2.0",
++++ "packagesDir": ".lake/packages",
++++ "packages":
++++ [{"url": "https://github.com/leanprover-community/mathlib4",
++++   "type": "git",
++++   "subDir": null,
++++   "scope": "",
++++   "rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
++++   "name": "mathlib",
++++   "manifestFile": "lake-manifest.json",
++++   "inputRev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
++++   "inherited": false,
++++   "configFile": "lakefile.lean"},
++++  {"url": "https://github.com/leanprover-community/plausible",
++++   "type": "git",
++++   "subDir": null,
++++   "scope": "leanprover-community",
++++   "rev": "118aa17ee84656b8bd727fef7c458ee8c833385c",
++++   "name": "plausible",
++++   "manifestFile": "lake-manifest.json",
++++   "inputRev": "main",
++++   "inherited": true,
++++   "configFile": "lakefile.toml"},
++++  {"url": "https://github.com/leanprover-community/LeanSearchClient",
++++   "type": "git",
++++   "subDir": null,
++++   "scope": "leanprover-community",
++++   "rev": "ddf04cf3949fa556442341e87d47f9f6e6074707",
++++   "name": "LeanSearchClient",
++++   "manifestFile": "lake-manifest.json",
++++   "inputRev": "main",
++++   "inherited": true,
++++   "configFile": "lakefile.toml"},
++++  {"url": "https://github.com/leanprover-community/import-graph",
++++   "type": "git",
++++   "subDir": null,
++++   "scope": "leanprover-community",
++++   "rev": "e928b72544873815af278d38681b31c0293588e3",
++++   "name": "importGraph",
++++   "manifestFile": "lake-manifest.json",
++++   "inputRev": "main",
++++   "inherited": true,
++++   "configFile": "lakefile.toml"},
++++  {"url": "https://github.com/leanprover-community/ProofWidgets4",
++++   "type": "git",
++++   "subDir": null,
++++   "scope": "leanprover-community",
++++   "rev": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
++++   "name": "proofwidgets",
++++   "manifestFile": "lake-manifest.json",
++++   "inputRev": "main",
++++   "inherited": true,
++++   "configFile": "lakefile.lean"},
++++  {"url": "https://github.com/leanprover-community/aesop",
++++   "type": "git",
++++   "subDir": null,
++++   "scope": "leanprover-community",
++++   "rev": "355695d523e41d0554926416cba2a2b3544fbbc9",
++++   "name": "aesop",
++++   "manifestFile": "lake-manifest.json",
++++   "inputRev": "master",
++++   "inherited": true,
++++   "configFile": "lakefile.toml"},
++++  {"url": "https://github.com/leanprover-community/quote4",
++++   "type": "git",
++++   "subDir": null,
++++   "scope": "leanprover-community",
++++   "rev": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
++++   "name": "Qq",
++++   "manifestFile": "lake-manifest.json",
++++   "inputRev": "master",
++++   "inherited": true,
++++   "configFile": "lakefile.toml"},
++++  {"url": "https://github.com/leanprover-community/batteries",
++++   "type": "git",
++++   "subDir": null,
++++   "scope": "leanprover-community",
++++   "rev": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
++++   "name": "batteries",
++++   "manifestFile": "lake-manifest.json",
++++   "inputRev": "main",
++++   "inherited": true,
++++   "configFile": "lakefile.toml"},
++++  {"url": "https://github.com/leanprover/lean4-cli",
++++   "type": "git",
++++   "subDir": null,
++++   "scope": "leanprover",
++++   "rev": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
++++   "name": "Cli",
++++   "manifestFile": "lake-manifest.json",
++++   "inputRev": "v4.34.0",
++++   "inherited": true,
++++   "configFile": "lakefile.toml"}],
++++ "name": "BSDLeanCM",
++++ "lakeDir": ".lake",
++++ "fixedToolchain": false}
+++diff --git a/lakefile.toml b/lakefile.toml
+++new file mode 100644
+++index 0000000..6272588
+++--- /dev/null
++++++ b/lakefile.toml
+++@@ -0,0 +1,13 @@
++++name = "BSDLeanCM"
++++defaultTargets = ["BSDLeanCM"]
++++
++++[leanOptions]
++++autoImplicit = false
++++
++++[[require]]
++++name = "mathlib"
++++git = "https://github.com/leanprover-community/mathlib4"
++++rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
++++
++++[[lean_lib]]
++++name = "BSDLeanCM"
+++diff --git a/lean-toolchain b/lean-toolchain
+++new file mode 100644
+++index 0000000..ba8ebf2
+++--- /dev/null
++++++ b/lean-toolchain
+++@@ -0,0 +1 @@
++++leanprover/lean4:v4.34.1
+++diff --git a/logs/build.log b/logs/build.log
+++new file mode 100644
+++index 0000000..9124756
+++--- /dev/null
++++++ b/logs/build.log
+++@@ -0,0 +1,3 @@
++++✔ [8925/8927] Built BSDLeanCM.EulerBridge (41s)
++++✔ [8926/8927] Built BSDLeanCM (32s)
++++Build completed successfully (8927 jobs).
+++diff --git a/logs/print_axioms.log b/logs/print_axioms.log
+++new file mode 100644
+++index 0000000..3a879e7
+++--- /dev/null
++++++ b/logs/print_axioms.log
+++@@ -0,0 +1,17 @@
++++'BSDLeanCM.CM01A.cubeInvExp_spec' depends on axioms: [propext, Quot.sound]
++++'BSDLeanCM.CM01A.cubeInv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.CM01A.cubeInv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.CM01A.cube_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.CM01A.affineEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.CM01A.affine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.CM01A.countModel_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.CM01A.localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.CM01A.curve_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.CM01A.curve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.CM01A.officialEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.CM01A.official_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.CM01A.official_localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.EulerBridge.card_point_variableChange' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.EulerBridge.minimal_good_and_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.EulerBridge.curveQ_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
++++'BSDLeanCM.EulerBridge.localPolynomial_curveQ' depends on axioms: [propext, Classical.choice, Quot.sound]
++diff --git a/logs/build.log b/logs/build.log
++new file mode 100644
++index 0000000..48abb08
++--- /dev/null
+++++ b/logs/build.log
++@@ -0,0 +1,6 @@
+++Tue Dec 22 16:46:32 UTC 2026
+++Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+++✔ [0/651] Ran BSDLeanCM:extraDep
+++> @leanprover-community/proofwidgets4@0.2.0 build
+++✔ [8927/8927] Ran BSDLeanCM/BSDLeanCM:default
+++Build completed successfully (8927 jobs).
++diff --git a/logs/print_axioms.log b/logs/print_axioms.log
++new file mode 100644
++index 0000000..3a879e7
++--- /dev/null
+++++ b/logs/print_axioms.log
++@@ -0,0 +1,17 @@
+++'BSDLeanCM.CM01A.cubeInvExp_spec' depends on axioms: [propext, Quot.sound]
+++'BSDLeanCM.CM01A.cubeInv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.CM01A.cubeInv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.CM01A.cube_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.CM01A.affineEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.CM01A.affine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.CM01A.countModel_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.CM01A.localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.CM01A.curve_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.CM01A.curve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.CM01A.officialEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.CM01A.official_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.CM01A.official_localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.EulerBridge.card_point_variableChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.EulerBridge.minimal_good_and_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.EulerBridge.curveQ_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+++'BSDLeanCM.EulerBridge.localPolynomial_curveQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+diff --git a/logs/build.log b/logs/build.log
+new file mode 100644
+index 0000000..8466ff5
+--- /dev/null
++++ b/logs/build.log
+@@ -0,0 +1,40 @@
++Tue Dec 22 16:48:26 UTC 2026
++Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
++mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
++== lake env lean BSDLeanCM/CM01A.lean
++real 27.06
++user 2.38
++sys 4.93
++exit=0
++== lake env lean BSDLeanCM/EulerBridge.lean
++real 30.48
++user 3.65
++sys 5.46
++exit=0
++== lake env lean BSDLeanCM/Axioms.lean
++'BSDLeanCM.CM01A.cubeInvExp_spec' depends on axioms: [propext, Quot.sound]
++'BSDLeanCM.CM01A.cubeInv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.cubeInv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.cube_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.affineEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.affine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.countModel_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.curve_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.curve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.officialEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.official_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.official_localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.EulerBridge.card_point_variableChange' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.EulerBridge.minimal_good_and_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.EulerBridge.curveQ_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.EulerBridge.localPolynomial_curveQ' depends on axioms: [propext, Classical.choice, Quot.sound]
++real 26.54
++user 2.05
++sys 4.91
++exit=0
++== lake env lean BSDLeanCM/Sanity.lean
++real 27.16
++user 2.08
++sys 4.82
++exit=0
+diff --git a/logs/print_axioms.log b/logs/print_axioms.log
+new file mode 100644
+index 0000000..3a879e7
+--- /dev/null
++++ b/logs/print_axioms.log
+@@ -0,0 +1,17 @@
++'BSDLeanCM.CM01A.cubeInvExp_spec' depends on axioms: [propext, Quot.sound]
++'BSDLeanCM.CM01A.cubeInv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.cubeInv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.cube_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.affineEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.affine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.countModel_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.curve_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.curve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.officialEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.official_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.CM01A.official_localTrace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.EulerBridge.card_point_variableChange' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.EulerBridge.minimal_good_and_card' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.EulerBridge.curveQ_hasGoodReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
++'BSDLeanCM.EulerBridge.localPolynomial_curveQ' depends on axioms: [propext, Classical.choice, Quot.sound]

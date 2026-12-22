@@ -1,0 +1,5 @@
+'BSDLeanCM.GlobalEulerBridge.pv_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.GlobalEulerBridge.pv_eq_iff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.GlobalEulerBridge.localPolynomial_global_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLeanCM.GlobalEulerBridge.localEulerFactor_global_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'five_mem_v5' depends on axioms: [propext, Classical.choice, Quot.sound]
